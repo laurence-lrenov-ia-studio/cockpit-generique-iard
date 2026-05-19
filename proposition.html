@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Système Agence Assureur — Démo générique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  /* ════════════════════════════════════════════════════════════ */
+  /*  CHARTE L'RÉNOV — pour la landing (le document)               */
+  /* CHARTE NEUTRE — pour les mockups uniquement */
+  /* ════════════════════════════════════════════════════════════ */
+  :root {
+    /* L'Rénov */
+    --dark1: #222b32;
+    --dark2: #2a343c;
+    --dark3: #34404a;
+    --gold: #d4893a;
+    --gold-light: #e8aa5c;
+    --cream: #f2ead8;
+    --white: #faf8f4;
+    --text: #2a2a2a;
+    --text-soft: #555;
+    --muted: #6b6b6b;
+    --border: #e5dfd0;
+    --border-strong: #c9bf9f;
+    --green: #27ae60;
+    --red: #c0392b;
+
+    /* Charte neutre mockups */
+    --mdp-bleu: #2b3a4f;
+    --mdp-bleu-mid: #4a5a72;
+    --mdp-bleu-clair: #e8ecf2;
+    --mdp-vert: #b8945f;
+    --mdp-rouge: #c0392b;
+    --mdp-gris: #5a5f68;
+    --mdp-gris-clair: #f5f5f3;
+    --mdp-border: #d4d8de;
+    --mdp-noir: #1f2632;
+    --mdp-bg: #e0e2e6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--dark1);
+    color: var(--white);
+    line-height: 1.6;
+    font-size: 15.5px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ════════════════════════════════════════════════════════════ */
+  /*  NAV STICKY                                                    */
+  /* ════════════════════════════════════════════════════════════ */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(34, 43, 50, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212, 137, 58, 0.2);
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .nav-brand {
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .nav-brand .dot { color: var(--gold); margin: 0 6px; }
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+    justify-content: center;
+  }
+  .nav-link {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .nav-link:hover {
+    color: var(--gold-light);
+    background: rgba(212, 137, 58, 0.08);
+  }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--white);
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    letter-spacing: 0.3px;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* ════════════════════════════════════════════════════════════ */
+  /*  HERO                                                          */
+  /* ════════════════════════════════════════════════════════════ */
+  .hero {
+    background: linear-gradient(135deg, var(--dark1) 0%, var(--dark2) 50%, var(--dark3) 100%);
+    color: var(--white);
+    padding: 120px 28px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -150px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(212,137,58,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -300px;
+    left: -200px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(232,170,92,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(212,137,58,0.18);
+    color: var(--gold-light);
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    border: 1px solid rgba(212,137,58,0.4);
+  }
+  .hero h1 {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 18px;
+    letter-spacing: -0.8px;
+  }
+  .hero h1 .gold {
+    color: var(--gold);
+    display: block;
+  }
+  .hero-subtitle {
+    font-size: 19px;
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 36px;
+    line-height: 1.5;
+    max-width: 560px;
+  }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    max-width: 540px;
+  }
+  .hero-meta .hm-item .hm-label {
+    font-size: 10px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .hero-meta .hm-item .hm-value {
+    font-size: 14px;
+    color: var(--white);
+    line-height: 1.5;
+  }
+
+  /* Card flottante "Pour toi" dans le hero */
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(212,137,58,0.4);
+    border-radius: 16px;
+    padding: 32px 30px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+  }
+  .hero-card .hc-pill {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--white);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .hero-card .hc-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .hero-card .hc-name {
+    font-size: 13px;
+    color: var(--gold-light);
+    margin-bottom: 22px;
+  }
+  .hero-card .hc-price {
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .hero-card .hc-price .small {
+    font-size: 18px;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  .hero-card .hc-strike {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: line-through;
+    margin-top: 6px;
+  }
+  .hero-card .hc-detail {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+
+  /* ════════════════════════════════════════════════════════════ */
+  /*  SECTIONS                                                      */
+  /* ════════════════════════════════════════════════════════════ */
+  section {
+    padding: 90px 28px;
+  }
+  .section-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .section-tag {
+    display: inline-block;
+    color: var(--gold-light);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 18px;
+    letter-spacing: -0.5px;
+    max-width: 800px;
+  }
+  .section-title .gold { color: var(--gold); }
+  .section-lead {
+    font-size: 17px;
+    color: rgba(255,255,255,0.78);
+    line-height: 1.6;
+    max-width: 720px;
+    margin-bottom: 50px;
+  }
+
+  /* Sections alternées — toutes en dégradé bleu L'Rénov */
+  .alt-bg {
+    background: linear-gradient(180deg, #1a232a 0%, #2a343c 50%, #1a232a 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .alt-bg::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(212,137,58,0.10) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .alt-bg .section-inner { position: relative; z-index: 2; }
+  .alt-bg .section-title { color: var(--white); }
+  .alt-bg .section-lead { color: rgba(255,255,255,0.78); }
+  .alt-bg .section-tag { color: var(--gold-light); }
+
+  .cream-bg {
+    background: linear-gradient(180deg, var(--dark1) 0%, var(--dark2) 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .cream-bg::before {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(212,137,58,0.10) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cream-bg .section-inner { position: relative; z-index: 2; }
+  .cream-bg .section-title { color: var(--white); }
+  .cream-bg .section-lead { color: rgba(255,255,255,0.78); }
+  .cream-bg .section-tag { color: var(--gold-light); }
+
+  .dark-bg {
+    background: linear-gradient(135deg, var(--dark1) 0%, var(--dark2) 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .dark-bg::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(212,137,58,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .dark-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(232,170,92,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .dark-bg .section-inner { position: relative; z-index: 2; }
+  .dark-bg .section-title { color: var(--white); }
+  .dark-bg .section-lead { color: rgba(255,255,255,0.75); }
+  .dark-bg .section-tag { color: var(--gold-light); }
+
+  /* ════════════════════════════════════════════════════════════ */
+  /*  SECTION : CE QU'ON PROPOSE — 3 cartes                        */
+  /* ════════════════════════════════════════════════════════════ */
+  .propose-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 24px;
+  }
+  .prop-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(212,137,58,0.25);
+    border-radius: 14px;
+    padding: 28px 26px;
+    transition: all 0.3s;
+    border-top: 3px solid var(--gold);
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+  .prop-card:hover {
+    border-color: var(--gold);
+    background: rgba(212,137,58,0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(212,137,58,0.18);
+  }
+  .prop-card .pc-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(212,137,58,0.15);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    border: 2px solid var(--gold);
+  }
+  .prop-card .pc-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .prop-card .pc-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.6;
+  }
+
+  /* ════════════════════════════════════════════════════════════ */
+  /*  ÉCRANS — onglets + mockups                                   */
+  /* ════════════════════════════════════════════════════════════ */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    margin-bottom: 32px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    background: none;
+    border: none;
+    padding: 14px 22px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab:hover { color: rgba(255,255,255,0.85); }
+  .tab.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+  .tab-content { display: none; animation: fadeIn 0.4s ease; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tab-explainer {
+    font-size: 15px;
+    color: rgba(255,255,255,0.78);
+    margin-bottom: 24px;
+    max-width: 720px;
+    line-height: 1.6;
+  }
+
+  /* MOCKUP CONTAINER */
+  .mockup {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(34,43,50,0.18), 0 4px 12px rgba(34,43,50,0.08);
+    border: 1px solid var(--border-strong);
+    position: relative;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .mockup-bar {
+    background: linear-gradient(180deg, #e8e3d4 0%, #ddd5c2 100%);
+    padding: 11px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .mockup-dots { display: flex; gap: 7px; }
+  .mockup-dots span {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: #d8a18a;
+  }
+  .mockup-dots span:nth-child(2) { background: #e3c97a; }
+  .mockup-dots span:nth-child(3) { background: #97c585; }
+  .mockup-url {
+    flex: 1;
+    background: rgba(255,255,255,0.7);
+    border-radius: 5px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'SF Mono', Monaco, monospace;
+  }
+  .mockup-url::before {
+    content: '🔒 ';
+    margin-right: 4px;
+    opacity: 0.7;
+  }
+  .mockup-body {
+    background: var(--mdp-bg);
+    min-height: 380px;
+    position: relative;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .mockup-watermark {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-size: 9px;
+    color: rgba(34,43,50,0.4);
+    letter-spacing: 0.5px;
+    z-index: 5;
+    font-weight: 500;
+    font-family: 'Plus Jakarta Sans';
+  }
+
+  /* MOCKUP : COCKPIT ACCUEIL — charte MDP */
+  .mu-mdp-header {
+    background: var(--mdp-bleu);
+    color: white;
+    padding: 18px 26px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 4px solid var(--mdp-vert);
+  }
+  .mu-mdp-header .agent-photo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--mdp-vert) 0%, #5fc44a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .mu-mdp-header .agent-info .agent-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    font-family: 'DM Serif Display', serif;
+  }
+  .mu-mdp-header .agent-info .agent-meta {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.3px;
+  }
+  .mu-mdp-header .header-spacer { flex: 1; }
+  .mu-mdp-header .header-pill {
+    font-size: 10.5px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 14px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+
+  .mu-cockpit-main {
+    padding: 32px 28px 40px;
+    background: white;
+  }
+  .mu-cockpit-greeting {
+    font-size: 12px;
+    color: var(--mdp-vert);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .mu-cockpit-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--mdp-bleu);
+    margin-bottom: 26px;
+    font-family: 'DM Serif Display', serif;
+  }
+  .mu-univers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .mu-univers-card {
+    background: white;
+    border: 1.5px solid var(--mdp-border);
+    border-radius: 12px;
+    padding: 22px 18px;
+    text-align: center;
+    transition: all 0.2s;
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231b3e6f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232562a4%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M16%202%20L4%206%20L4%2014%20C4%2022%2010%2028%2016%2030%20C22%2028%2028%2022%2028%2014%20L28%206%20Z%22%20fill%3D%22url%28%23sg%29%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M11%2016%20L14.5%2019.5%20L21%2012.5%22%20stroke%3D%22%233dae2b%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 16 16, pointer;
+  }
+  .mu-univers-card:hover {
+    border-color: var(--mdp-bleu-mid);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(27, 62, 111, 0.1);
+  }
+  .mu-univers-card.production {
+    border-color: var(--mdp-vert);
+    background: linear-gradient(180deg, white 0%, #f0f9ed 100%);
+  }
+  .mu-univers-card .uc-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 12px;
+    background: var(--mdp-bleu-clair);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mu-univers-card.production .uc-icon {
+    background: #e8f5e3;
+  }
+  .mu-univers-card .uc-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--mdp-bleu);
+    margin-bottom: 5px;
+    letter-spacing: 0.4px;
+  }
+  .mu-univers-card .uc-desc {
+    font-size: 11.5px;
+    color: var(--mdp-gris);
+    line-height: 1.45;
+  }
+  .mu-univers-card .uc-count {
+    margin-top: 10px;
+    font-size: 10px;
+    color: var(--mdp-vert);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+
+  /* MOCKUP : PRODUCTION avec onglets Pro/Particulier */
+  .mu-univers-page {
+    padding: 26px 28px 32px;
+    background: white;
+  }
+  .mu-back {
+    font-size: 12px;
+    color: var(--mdp-bleu-mid);
+    margin-bottom: 12px;
+    font-weight: 600;
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231b3e6f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232562a4%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M16%202%20L4%206%20L4%2014%20C4%2022%2010%2028%2016%2030%20C22%2028%2028%2022%2028%2014%20L28%206%20Z%22%20fill%3D%22url%28%23sg%29%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M11%2016%20L14.5%2019.5%20L21%2012.5%22%20stroke%3D%22%233dae2b%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 16 16, pointer;
+  }
+  .mu-univers-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--mdp-bleu);
+    margin-bottom: 4px;
+    font-family: 'DM Serif Display', serif;
+  }
+  .mu-univers-lead {
+    font-size: 12.5px;
+    color: var(--mdp-gris);
+    margin-bottom: 18px;
+    max-width: 80%;
+  }
+  .mu-subtabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--mdp-border);
+    margin-bottom: 18px;
+  }
+  .mu-subtab {
+    padding: 10px 22px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--mdp-gris);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231b3e6f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232562a4%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M16%202%20L4%206%20L4%2014%20C4%2022%2010%2028%2016%2030%20C22%2028%2028%2022%2028%2014%20L28%206%20Z%22%20fill%3D%22url%28%23sg%29%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M11%2016%20L14.5%2019.5%20L21%2012.5%22%20stroke%3D%22%233dae2b%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 16 16, pointer;
+  }
+  .mu-subtab.active {
+    color: var(--mdp-vert);
+    border-bottom-color: var(--mdp-vert);
+  }
+  .mu-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .mu-tool {
+    background: white;
+    border: 1px solid var(--mdp-border);
+    border-radius: 10px;
+    padding: 14px 14px;
+    transition: all 0.2s;
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231b3e6f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232562a4%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M16%202%20L4%206%20L4%2014%20C4%2022%2010%2028%2016%2030%20C22%2028%2028%2022%2028%2014%20L28%206%20Z%22%20fill%3D%22url%28%23sg%29%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M11%2016%20L14.5%2019.5%20L21%2012.5%22%20stroke%3D%22%233dae2b%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 16 16, pointer;
+  }
+  .mu-tool:hover {
+    border-color: var(--mdp-bleu-mid);
+    box-shadow: 0 4px 12px rgba(27, 62, 111, 0.08);
+  }
+  .mu-tool .t-icon { font-size: 20px; margin-bottom: 8px; }
+  .mu-tool .t-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--mdp-bleu);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .mu-tool .t-tag {
+    font-size: 9.5px;
+    color: var(--mdp-vert);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 700;
+  }
+  .mu-tool.featured {
+    border: 2px solid var(--mdp-vert);
+    background: #f0f9ed;
+  }
+
+  /* MOCKUP : SINISTRE — assuré déclare */
+  .mu-form-page {
+    padding: 26px 28px 32px;
+    background: white;
+  }
+  .mu-form-progress {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+  .mu-form-step {
+    flex: 1;
+    height: 5px;
+    background: var(--mdp-border);
+    border-radius: 3px;
+  }
+  .mu-form-step.active { background: var(--mdp-vert); }
+  .mu-form-step.done { background: #5fc44a; }
+  .mu-form-h {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--mdp-bleu);
+    margin-bottom: 6px;
+    font-family: 'DM Serif Display', serif;
+  }
+  .mu-form-sub {
+    font-size: 12.5px;
+    color: var(--mdp-gris);
+    margin-bottom: 20px;
+  }
+  .mu-field { margin-bottom: 14px; }
+  .mu-field label {
+    display: block;
+    font-size: 11px;
+    color: var(--mdp-bleu);
+    font-weight: 600;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .mu-input {
+    background: var(--mdp-gris-clair);
+    border: 1px solid var(--mdp-border);
+    border-radius: 5px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    color: var(--mdp-noir);
+    min-height: 32px;
+  }
+  .mu-input.filled { background: white; border-color: var(--mdp-vert); }
+  .mu-textarea-small {
+    background: white;
+    border: 1px solid var(--mdp-vert);
+    border-radius: 5px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--mdp-noir);
+    min-height: 60px;
+    line-height: 1.5;
+  }
+  .mu-radio-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .mu-radio {
+    background: var(--mdp-gris-clair);
+    border: 1px solid var(--mdp-border);
+    border-radius: 16px;
+    padding: 6px 14px;
+    font-size: 11.5px;
+    color: var(--mdp-gris);
+  }
+  .mu-radio.active {
+    background: var(--mdp-vert);
+    color: white;
+    border-color: var(--mdp-vert);
+  }
+  .mu-info-box {
+    background: var(--mdp-bleu-clair);
+    border-left: 3px solid var(--mdp-bleu-mid);
+    padding: 11px 14px;
+    border-radius: 0 6px 6px 0;
+    font-size: 11.5px;
+    color: var(--mdp-bleu);
+    margin: 14px 0;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+  }
+  .mu-cta-btn {
+    background: var(--mdp-vert);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  /* MOCKUP : GESTION AGENCE */
+  .mu-gestion {
+    padding: 26px 28px 32px;
+    background: white;
+  }
+  .mu-gestion-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .mu-gestion-card {
+    background: white;
+    border: 1px solid var(--mdp-border);
+    border-radius: 10px;
+    padding: 18px 18px;
+    border-left: 3px solid var(--mdp-bleu-mid);
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231b3e6f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232562a4%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M16%202%20L4%206%20L4%2014%20C4%2022%2010%2028%2016%2030%20C22%2028%2028%2022%2028%2014%20L28%206%20Z%22%20fill%3D%22url%28%23sg%29%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M11%2016%20L14.5%2019.5%20L21%2012.5%22%20stroke%3D%22%233dae2b%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 16 16, pointer;
+    transition: all 0.2s;
+  }
+  .mu-gestion-card:hover {
+    border-left-color: var(--mdp-bleu);
+    box-shadow: 0 4px 12px rgba(27, 62, 111, 0.08);
+  }
+  .mu-gestion-card.welcome { border-left-color: var(--mdp-vert); background: #f0f9ed; }
+  .mu-gestion-card .gc-icon { margin-bottom: 10px; }
+  .mu-gestion-card .gc-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--mdp-bleu);
+    margin-bottom: 5px;
+  }
+  .mu-gestion-card .gc-desc {
+    font-size: 11.5px;
+    color: var(--mdp-gris);
+    line-height: 1.5;
+  }
+
+  /* MOCKUP : PDF DE SORTIE */
+  .mu-pdf-wrap {
+    padding: 26px 28px 32px;
+    background: var(--mdp-bg);
+  }
+  .mu-pdf {
+    background: white;
+    max-width: 460px;
+    margin: 0 auto;
+    box-shadow: 0 16px 40px rgba(27, 62, 111, 0.15);
+    border: 1px solid var(--mdp-border);
+    overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .mu-pdf-header {
+    background: var(--mdp-bleu);
+    color: white;
+    padding: 14px 22px;
+    border-bottom: 4px solid var(--mdp-vert);
+  }
+  .mu-pdf-header .pdfh-tag {
+    font-size: 9.5px;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+  }
+  .mu-pdf-header .pdfh-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 4px;
+    font-family: 'DM Serif Display', serif;
+  }
+  .mu-pdf-body { padding: 18px 22px; }
+  .mu-pdf-section {
+    margin-bottom: 14px;
+  }
+  .mu-pdf-section .pdfs-title {
+    font-size: 9.5px;
+    color: var(--mdp-bleu);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--mdp-border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .mu-pdf-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 10px;
+    font-size: 10.5px;
+    padding: 3px 0;
+  }
+  .mu-pdf-row .pdf-label { color: var(--mdp-gris); font-weight: 600; }
+  .mu-pdf-row .pdf-value { color: var(--mdp-noir); }
+  .mu-pdf-sig {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--mdp-border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .mu-pdf-sig .sig-block {
+    text-align: center;
+  }
+  .mu-pdf-sig .sig-label {
+    font-size: 9px;
+    color: var(--mdp-gris);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .mu-pdf-sig .sig-line {
+    height: 30px;
+    border-bottom: 1px solid var(--mdp-border);
+    position: relative;
+  }
+  .mu-pdf-sig .sig-line .sig-stroke {
+    position: absolute;
+    bottom: 4px;
+    left: 30%;
+    font-family: 'Brush Script MT', cursive;
+    font-size: 18px;
+    color: var(--mdp-bleu);
+    transform: rotate(-3deg);
+  }
+  .mu-pdf-footer {
+    background: var(--mdp-gris-clair);
+    padding: 8px 22px;
+    border-top: 1px solid var(--mdp-border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5px;
+    color: var(--mdp-gris);
+  }
+  .mu-pdf-footer .pdf-orias { color: var(--mdp-vert); font-weight: 700; }
+
+  /* ════════════════════════════════════════════════════════════ */
+  /*  COMMENT ÇA MARCHE — schéma 4 étapes                          */
+  /* ════════════════════════════════════════════════════════════ */
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .flow-step {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,137,58,0.2);
+    border-radius: 12px;
+    padding: 26px 22px;
+    text-align: center;
+    position: relative;
+    backdrop-filter: blur(6px);
+  }
+  .flow-step .fs-num {
+    width: 32px;
+    height: 32px;
+    background: var(--gold);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    margin: 0 auto 14px;
+  }
+  .flow-step .fs-icon {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .flow-step .fs-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .flow-step .fs-desc {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.55;
+  }
+  .flow-step::after {
+    content: '→';
+    position: absolute;
+    top: 50%;
+    right: -16px;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: 700;
+    z-index: 2;
+  }
+  .flow-step:last-child::after { display: none; }
+
+  /* ════════════════════════════════════════════════════════════ */
+  /*  TARIFS                                                        */
+  /* ════════════════════════════════════════════════════════════ */
+  .tarif-public {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 50px;
+  }
+  .tarif-pub-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(212,137,58,0.25);
+    border-radius: 14px;
+    padding: 28px 26px;
+    transition: all 0.2s;
+    backdrop-filter: blur(6px);
+  }
+  .tarif-pub-card:hover {
+    border-color: var(--gold);
+    background: rgba(212,137,58,0.08);
+  }
+  .tarif-pub-card .tpc-tag {
+    display: inline-block;
+    font-size: 10px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .tarif-pub-card .tpc-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .tarif-pub-card .tpc-price {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .tarif-pub-card .tpc-price .small {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+  }
+  .tarif-pub-card .tpc-licence {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 16px;
+  }
+  .tarif-pub-card .tpc-for {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+
+  /* Bloc "Pour toi" */
+  .tarif-toi {
+    background: linear-gradient(135deg, var(--dark1) 0%, var(--dark2) 100%);
+    color: var(--white);
+    border-radius: 18px;
+    padding: 44px 40px;
+    margin: 30px 0;
+    box-shadow: 0 20px 50px rgba(34,43,50,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .tarif-toi::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -100px;
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(212,137,58,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .tarif-toi .tt-pill {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--white);
+    padding: 6px 16px;
+    border-radius: 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .tarif-toi .tt-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 8px;
+    line-height: 1.2;
+    position: relative;
+    z-index: 2;
+  }
+  .tarif-toi .tt-title .gold { color: var(--gold-light); }
+  .tarif-toi .tt-lead {
+    font-size: 16px;
+    color: rgba(255,255,255,0.78);
+    margin-bottom: 30px;
+    max-width: 640px;
+    position: relative;
+    z-index: 2;
+  }
+  .tarif-toi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+  }
+  .tarif-toi-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(212,137,58,0.3);
+    border-radius: 10px;
+    padding: 22px 24px;
+  }
+  .tarif-toi-card .ttc-label {
+    font-size: 11px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .tarif-toi-card .ttc-price {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .tarif-toi-card .ttc-price .small {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+  .tarif-toi-card .ttc-strike {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: line-through;
+    margin-top: 4px;
+  }
+  .tarif-toi-card .ttc-detail {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 8px;
+  }
+
+  .tarif-includes {
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid var(--gold);
+    padding: 18px 22px;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+    z-index: 2;
+  }
+  .tarif-includes .ti-title {
+    font-size: 11px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .tarif-includes ul { list-style: none; padding: 0; }
+  .tarif-includes li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    padding: 4px 0 4px 22px;
+    position: relative;
+  }
+  .tarif-includes li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--gold-light);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* Le deal Ambassadeur — bloc séparé, ton cash */
+  .deal-ambassadeur {
+    background: rgba(255,255,255,0.04);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 36px 36px;
+    margin: 40px 0 0;
+    position: relative;
+    box-shadow: 0 16px 40px rgba(212,137,58,0.15);
+    backdrop-filter: blur(6px);
+  }
+  .deal-ambassadeur .da-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--white);
+    padding: 6px 16px;
+    border-radius: 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .deal-ambassadeur .da-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+  .deal-ambassadeur .da-pitch {
+    font-size: 17px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .deal-ambassadeur .da-pitch .gold { color: var(--gold-light); font-weight: 700; }
+  .deal-ambassadeur .da-pitch strong { color: var(--white); font-weight: 700; }
+  .deal-ambassadeur .da-list {
+    background: rgba(0,0,0,0.25);
+    border-radius: 10px;
+    padding: 22px 26px;
+    border: 1px solid rgba(212,137,58,0.2);
+  }
+  .deal-ambassadeur .da-list .dl-title {
+    font-size: 11.5px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .deal-ambassadeur .da-list ul {
+    list-style: none;
+    padding: 0;
+  }
+  .deal-ambassadeur .da-list li {
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.85);
+    padding: 6px 0 6px 26px;
+    position: relative;
+    line-height: 1.55;
+  }
+  .deal-ambassadeur .da-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .deal-ambassadeur .da-list li strong { color: var(--white); }
+
+  /* ════════════════════════════════════════════════════════════ */
+  /*  ÉTAPES SUIVANTES                                              */
+  /* ════════════════════════════════════════════════════════════ */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .step-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212,137,58,0.25);
+    border-radius: 12px;
+    padding: 24px 24px;
+    border-top: 3px solid var(--gold);
+    backdrop-filter: blur(6px);
+    transition: all 0.25s;
+  }
+  .step-card:hover {
+    background: rgba(212,137,58,0.1);
+    border-color: var(--gold);
+  }
+  .step-card .sc-num {
+    display: inline-block;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 12px;
+    font-family: 'DM Serif Display', serif;
+  }
+  .step-card .sc-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .step-card .sc-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.55;
+  }
+
+  /* ════════════════════════════════════════════════════════════ */
+  /*  ANNEXES — accordéon                                          */
+  /* ════════════════════════════════════════════════════════════ */
+  .accordion {
+    margin-top: 24px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 12px;
+    border: 1px solid rgba(212,137,58,0.2);
+    overflow: hidden;
+    backdrop-filter: blur(6px);
+  }
+  .acc-item {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .acc-item:last-child { border-bottom: none; }
+  .acc-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--white);
+    text-align: left;
+    transition: background 0.2s;
+  }
+  .acc-trigger:hover { background: rgba(212,137,58,0.08); }
+  .acc-trigger .acc-icon {
+    color: var(--gold-light);
+    font-size: 18px;
+    transition: transform 0.3s;
+    font-weight: 700;
+  }
+  .acc-item.open .acc-icon { transform: rotate(45deg); }
+  .acc-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    padding: 0 24px;
+  }
+  .acc-item.open .acc-content {
+    max-height: 500px;
+    padding: 0 24px 22px;
+  }
+  .acc-content p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* ════════════════════════════════════════════════════════════ */
+  /*  FOOTER                                                        */
+  /* ════════════════════════════════════════════════════════════ */
+  footer {
+    background: var(--dark1);
+    color: rgba(255,255,255,0.7);
+    padding: 50px 28px 28px;
+  }
+  .footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 24px;
+  }
+  .footer-brand .fb-name {
+    font-size: 16px;
+    color: var(--gold-light);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .footer-brand .fb-tag {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+  }
+  .footer-col h4 {
+    font-size: 11px;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .footer-col p, .footer-col a {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+    text-decoration: none;
+    display: block;
+  }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-legal {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    line-height: 1.7;
+  }
+  .footer-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 20px 0 24px;
+  }
+  .footer-actions .btn-fp {
+    background: rgba(212,137,58,0.15);
+    color: var(--gold-light);
+    border: 1px solid rgba(212,137,58,0.4);
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .footer-actions .btn-fp:hover {
+    background: rgba(212,137,58,0.25);
+    color: var(--white);
+  }
+
+  /* ════════════════════════════════════════════════════════════ */
+  /*  PRINT — Mode simplifié : papier blanc, accents dorés         */
+  /* ════════════════════════════════════════════════════════════ */
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+  }
+
+  @media print {
+    /* Forcer impression couleurs sur Chrome/Edge/Safari */
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    /* Reset général : fond blanc, texte noir, garder les dorés */
+    html, body {
+      background: white !important;
+      color: #2a2a2a !important;
+      font-size: 11px !important;
+      line-height: 1.5 !important;
+    }
+
+    /* Cacher éléments interactifs */
+    .nav, .footer-actions, .nav-cta, .toolbar { display: none !important; }
+
+    /* Section override universel */
+    section, .alt-bg, .cream-bg, .dark-bg {
+      background: white !important;
+      color: #2a2a2a !important;
+      padding: 14px 0 !important;
+      page-break-inside: avoid;
+      box-shadow: none !important;
+    }
+    .alt-bg::before, .alt-bg::after,
+    .cream-bg::before, .cream-bg::after,
+    .dark-bg::before, .dark-bg::after { display: none !important; }
+
+    /* Titres de section : foncé + accent doré */
+    .section-title { color: #1a1a1a !important; font-size: 22px !important; margin-bottom: 10px !important; }
+    .section-title .gold { color: #d4893a !important; }
+    .section-lead { color: #555 !important; font-size: 12.5px !important; margin-bottom: 18px !important; }
+    .section-tag { color: #d4893a !important; }
+
+    /* HERO en print : compact, dégradé devient barre dorée */
+    .hero {
+      padding: 12px 0 18px !important;
+      background: white !important;
+      color: #1a1a1a !important;
+      border-top: 4px solid #d4893a !important;
+      border-bottom: 1px solid #e5dfd0 !important;
+      page-break-after: avoid !important;
+    }
+    .hero::before, .hero::after { display: none !important; }
+    .hero-inner { grid-template-columns: 1.2fr 1fr !important; gap: 20px !important; padding: 0 14mm !important; }
+    .hero-tag { background: #f2ead8 !important; color: #d4893a !important; border-color: #d4893a !important; }
+    .hero h1 { font-size: 28px !important; color: #1a1a1a !important; }
+    .hero h1 .gold { color: #d4893a !important; }
+    .hero-subtitle { font-size: 13px !important; color: #555 !important; max-width: none !important; }
+    .hero-meta { border-top-color: #e5dfd0 !important; padding-top: 12px !important; }
+    .hero-meta .hm-item .hm-label { color: #d4893a !important; }
+    .hero-meta .hm-item .hm-value { color: #1a1a1a !important; }
+
+    /* Hero card "Pour toi" : conserve fond doré */
+    .hero-card {
+      background: #fdf8e8 !important;
+      border: 2px solid #d4893a !important;
+      box-shadow: none !important;
+      padding: 18px !important;
+    }
+    .hero-card::before { background: #d4893a !important; }
+    .hero-card .hc-pill { background: #d4893a !important; color: white !important; }
+    .hero-card .hc-title { color: #1a1a1a !important; }
+    .hero-card .hc-name { color: #d4893a !important; }
+    .hero-card .hc-price { color: #1a1a1a !important; font-size: 30px !important; }
+    .hero-card .hc-price .small { color: #d4893a !important; }
+    .hero-card .hc-strike { color: #888 !important; }
+    .hero-card .hc-detail { color: #555 !important; border-top-color: #e5dfd0 !important; }
+    .hero-card .hc-detail strong { color: #d4893a !important; }
+
+    /* Cards diverses : fond blanc + bordure dorée */
+    .prop-card, .tarif-pub-card, .step-card, .accordion {
+      background: white !important;
+      border: 1px solid #e5dfd0 !important;
+      border-top: 2px solid #d4893a !important;
+      box-shadow: none !important;
+      page-break-inside: avoid;
+    }
+    .prop-card .pc-icon { background: #f2ead8 !important; border-color: #d4893a !important; }
+    .prop-card .pc-title, .tarif-pub-card .tpc-title, .step-card .sc-title { color: #1a1a1a !important; }
+    .prop-card .pc-desc, .tarif-pub-card .tpc-for, .step-card .sc-desc { color: #555 !important; }
+    .tarif-pub-card .tpc-tag { color: #d4893a !important; }
+    .tarif-pub-card .tpc-price { color: #1a1a1a !important; }
+    .tarif-pub-card .tpc-licence { color: #555 !important; border-bottom-color: #e5dfd0 !important; }
+    .step-card .sc-num { color: #d4893a !important; }
+
+    /* Bloc "Pour toi" tarif : conserve dégradé léger */
+    .tarif-toi {
+      background: linear-gradient(135deg, #2a343c 0%, #34404a 100%) !important;
+      color: white !important;
+      box-shadow: none !important;
+      padding: 22px !important;
+    }
+    .tarif-toi::before { display: none !important; }
+    .tarif-toi-card {
+      background: rgba(255,255,255,0.08) !important;
+      border-color: rgba(212,137,58,0.5) !important;
+    }
+
+    /* Deal ambassadeur : bordure dorée forte */
+    .deal-ambassadeur {
+      background: white !important;
+      border: 2px solid #d4893a !important;
+      box-shadow: none !important;
+      page-break-inside: avoid;
+    }
+    .deal-ambassadeur .da-title { color: #1a1a1a !important; }
+    .deal-ambassadeur .da-pitch { color: #2a2a2a !important; }
+    .deal-ambassadeur .da-pitch strong { color: #1a1a1a !important; }
+    .deal-ambassadeur .da-pitch .gold { color: #d4893a !important; }
+    .deal-ambassadeur .da-list { background: #f2ead8 !important; border-color: #d4893a !important; }
+    .deal-ambassadeur .da-list li { color: #2a2a2a !important; }
+    .deal-ambassadeur .da-list li strong { color: #1a1a1a !important; }
+    .deal-ambassadeur .da-list .dl-title { color: #d4893a !important; }
+
+    /* Mockups : fond blanc épuré, icônes conservées */
+    .mockup {
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1) !important;
+      border: 1px solid #c9bf9f !important;
+      page-break-inside: avoid;
+    }
+    .mockup-body {
+      background: #e0e2e6 !important;
+    }
+    .mockup-body::before, .mockup-body::after { display: none !important; }
+    .mu-mdp-header {
+      background: #2b3a4f !important;
+      color: white !important;
+    }
+
+    /* Accordéon : tout déployé */
+    .accordion .acc-item { border-bottom-color: #e5dfd0 !important; }
+    .accordion .acc-item .acc-content {
+      max-height: none !important;
+      padding: 0 24px 18px !important;
+      display: block !important;
+    }
+    .accordion .acc-item .acc-icon { display: none !important; }
+    .acc-trigger { color: #1a1a1a !important; }
+    .acc-content p { color: #555 !important; }
+
+    /* Onglets écrans : afficher tous les contenus */
+    .tabs { display: none !important; }
+    .tab-content {
+      display: block !important;
+      page-break-inside: avoid;
+      margin-bottom: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #e5dfd0;
+    }
+    .tab-content:first-of-type { border-top: none; padding-top: 0; }
+    .tab-explainer { color: #555 !important; font-size: 12px !important; }
+
+    /* Footer : sobre */
+    footer {
+      background: white !important;
+      color: #555 !important;
+      border-top: 2px solid #d4893a !important;
+      padding: 18px !important;
+    }
+    .footer-grid { color: #2a2a2a !important; gap: 20px !important; padding-bottom: 16px !important; }
+    .footer-brand .fb-name { color: #d4893a !important; }
+    .footer-brand .fb-tag, .footer-col p, .footer-col a { color: #555 !important; }
+    .footer-col h4 { color: #d4893a !important; }
+    .footer-legal { color: #888 !important; }
+
+    /* Flow steps */
+    .flow-step {
+      background: white !important;
+      border: 1px solid #e5dfd0 !important;
+      border-top: 2px solid #d4893a !important;
+      box-shadow: none !important;
+    }
+    .flow-step .fs-num { background: #d4893a !important; color: white !important; }
+    .flow-step .fs-title { color: #1a1a1a !important; }
+    .flow-step .fs-desc { color: #555 !important; }
+    .flow-step::after { color: #d4893a !important; }
+
+    /* Page breaks ciblés */
+    section { page-break-inside: auto; }
+    .hero, #produit, #ecrans, #parcours, #tarif, #suivant, #annexes {
+      page-break-after: auto;
+    }
+    h1.section-title { page-break-after: avoid; }
+  }
+
+  /* ════════════════════════════════════════════════════════════ */
+  /*  MOBILE                                                        */
+  /* ════════════════════════════════════════════════════════════ */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-inner { padding: 12px 18px; }
+    .hero { padding: 70px 20px 60px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+    .hero h1 { font-size: 38px; }
+    .hero-subtitle { font-size: 16px; }
+    .hero-meta { grid-template-columns: 1fr; }
+    section { padding: 60px 20px; }
+    .section-title { font-size: 26px; }
+    .section-lead { font-size: 15px; }
+    .propose-grid, .tarif-public, .steps, .flow, .mu-univers-grid, .tarif-toi-grid { grid-template-columns: 1fr; }
+    .flow-step::after { display: none; }
+    .deal-ambassadeur { padding: 26px 22px; }
+    .deal-ambassadeur .da-title { font-size: 22px; }
+    .deal-ambassadeur .da-pitch { font-size: 15px; }
+    .tarif-toi { padding: 28px 22px; }
+    .tarif-toi .tt-title { font-size: 24px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+    .mu-tools-grid, .mu-gestion-grid { grid-template-columns: 1fr 1fr; }
+    .mu-univers-page, .mu-form-page, .mu-cockpit-main, .mu-gestion, .mu-pdf-wrap { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<style>
+.return-cockpit-btn {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 12px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(27,62,111,0.15);
+  border-radius: 100px;
+  text-decoration: none;
+  color: #2b3a4f;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(27,62,111,0.12);
+  transition: all 0.25s ease;
+}
+.return-cockpit-btn:hover {
+  background: #2b3a4f;
+  color: white;
+  transform: translateX(-2px);
+  box-shadow: 0 8px 24px rgba(27,62,111,0.25);
+  border-color: #2b3a4f;
+}
+.return-cockpit-btn svg {
+  width: 14px; height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+.return-cockpit-btn:hover svg {
+  transform: translateX(-2px);
+}
+@media print {
+  .return-cockpit-btn { display: none !important; }
+}
+</style>
+<a href="index.html" class="return-cockpit-btn" title="Retour au cockpit">
+  <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  <span>Cockpit</span>
+</a>
+
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- NAV STICKY                                                    -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">L'Rénov IA Studio<span class="dot">·</span>Pour [Nom de l'agent]</div>
+    <div class="nav-links">
+      <a href="#produit" class="nav-link">Le produit</a>
+      <a href="#ecrans" class="nav-link">Les écrans</a>
+      <a href="#parcours" class="nav-link">Comment ça marche</a>
+      <a href="#tarif" class="nav-link">Tarif</a>
+      <a href="#suivant" class="nav-link">Suivant</a>
+    </div>
+    <button class="nav-cta" onclick="window.print()">
+      <svg width="14" height="14" viewBox="0 0 32 32" fill="none" style="vertical-align:-2px;margin-right:4px;">
+        <rect x="9" y="4" width="14" height="9" stroke="currentColor" stroke-width="2.2" fill="none"/>
+        <rect x="5" y="13" width="22" height="11" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/>
+        <rect x="9" y="20" width="14" height="8" stroke="currentColor" stroke-width="2.2" fill="none"/>
+        <circle cx="22" cy="17" r="1" fill="currentColor"/>
+      </svg>Imprimer
+    </button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- HERO                                                          -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Proposition · 5 mai 2026</div>
+      <h1>
+        Système Agence
+        <span class="gold">Assureur</span>
+      </h1>
+      <p class="hero-subtitle">
+        Le cockpit de prospection silencieuse, de souscription et de gestion sinistre — par construction conforme RGPD, ORIAS et DDA. Pas d'IA. Pas de stockage centralisé. Pas de SaaS tiers.
+      </p>
+      <div class="hero-meta">
+        <div class="hm-item">
+          <div class="hm-label">Préparé par</div>
+          <div class="hm-value">Laurence Borras<br>L'Rénov IA Studio</div>
+        </div>
+        <div class="hm-item">
+          <div class="hm-label">Pour</div>
+          <div class="hm-value">[Nom de l'agent]<br>Votre Agence · ORIAS XXXXXXXX</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <span class="hc-pill">Pour toi</span>
+      <div class="hc-title">Tarif pilote</div>
+      <div class="hc-name">Système Agence Assureur · V1</div>
+      <div class="hc-price">690 € <span class="small">HT setup</span></div>
+      <div class="hc-strike">Tarif standard : 990 € HT</div>
+      <div class="hc-detail"><strong style="color:var(--gold-light)">+ 390 € HT/an</strong> de licence <span style="opacity:0.7">(au lieu de 490 €)</span><br>Acompte 50 % à la signature</div>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- SECTION 1 : CE QU'ON PROPOSE                                  -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<section id="produit" class="cream-bg">
+  <div class="section-inner">
+    <div class="section-tag">Le produit</div>
+    <h1 class="section-title">
+      Un cockpit personnel, <span class="gold">trois univers</span>, huit modules.
+    </h1>
+    <p class="section-lead">
+      À l'ouverture du cockpit, tu arrives sur ton tableau de bord agence. Photo, nom, ORIAS — ton identité affichée pour tes prospects. Trois portes d'entrée : Production, Sinistre, Gestion agence.
+    </p>
+
+    <div class="propose-grid">
+      <div class="prop-card" onclick="goToTab('cockpit')">
+        <div class="pc-icon">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="11" stroke="#d4893a" stroke-width="2.2" fill="none"/>
+            <circle cx="16" cy="16" r="6" stroke="#d4893a" stroke-width="2.2" fill="none"/>
+            <circle cx="16" cy="16" r="2" fill="#d4893a"/>
+          </svg>
+        </div>
+        <div class="pc-title">Production</div>
+        <div class="pc-desc">Souscriptions Particulier et Pro. Le prospect remplit en autonomie ce qu'il faut pour sortir un tarif. RC Pro BTP et Avenant Annuel BTP déjà livrés.</div>
+      </div>
+      <div class="prop-card" onclick="goToTab('sinistre')">
+        <div class="pc-icon">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4 L4 8 L4 16 C4 23 9.5 28.5 16 30 C22.5 28.5 28 23 28 16 L28 8 Z" stroke="#d4893a" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+            <path d="M16 12 L16 18 M16 22 L16 22.5" stroke="#d4893a" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pc-title">Sinistre</div>
+        <div class="pc-desc">Déclarations Particulier et Pro. L'assuré ouvre son dossier proprement, sans qu'on l'inonde de questions quand il est déjà secoué.</div>
+      </div>
+      <div class="prop-card" onclick="goToTab('gestion')">
+        <div class="pc-icon">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect x="6" y="4" width="20" height="24" rx="2" stroke="#d4893a" stroke-width="2.2" fill="none"/>
+            <path d="M11 11 L21 11 M11 16 L21 16 M11 21 L17 21" stroke="#d4893a" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="pc-title">Gestion agence</div>
+        <div class="pc-desc">Livret de bienvenue, CGV, mandat ORIAS, courriers types. Tout ce qui s'envoie au prospect ou au client en dehors d'un risque.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- SECTION 2 : LES ÉCRANS — onglets                              -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<section id="ecrans" class="alt-bg">
+  <div class="section-inner">
+    <div class="section-tag">Les écrans</div>
+    <h1 class="section-title">
+      Voilà à quoi ça <span class="gold">ressemble</span>.
+    </h1>
+    <p class="section-lead">
+      Aperçus aux couleurs Votre compagnie — pour donner l'idée de ce qu'on construit. Les écrans réels seront affinés ensemble pendant les sessions de co-construction.
+    </p>
+
+    <div style="background: rgba(212,137,58,0.1); border: 1px dashed var(--gold); border-radius: 10px; padding: 14px 20px; margin-bottom: 28px; display: flex; align-items: flex-start; gap: 12px;">
+      <svg width="20" height="20" viewBox="0 0 32 32" fill="none" style="flex-shrink: 0; margin-top: 1px;">
+        <circle cx="16" cy="16" r="13" stroke="#e8aa5c" stroke-width="2.2" fill="none"/>
+        <path d="M16 8 L16 17" stroke="#e8aa5c" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="16" cy="22" r="1.5" fill="#e8aa5c"/>
+      </svg>
+      <div style="font-size: 13.5px; color: rgba(255,255,255,0.85); line-height: 1.55;">
+        <strong style="color: var(--gold-light);">Maquette factice — usage de présentation uniquement.</strong> Les écrans définitifs reprendront exactement la charte Votre compagnie déjà déployée sur l'Avenant Annuel BTP et le Recueil RC Pro BTP — bleu marine, vert MDP, logo officiel, typographie identique. Aucun écran ne sera mis en production sans validation préalable.
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="cockpit" onclick="switchTab('cockpit')">Cockpit accueil</button>
+      <button class="tab" data-tab="production" onclick="switchTab('production')">Production</button>
+      <button class="tab" data-tab="sinistre" onclick="switchTab('sinistre')">Sinistre</button>
+      <button class="tab" data-tab="gestion" onclick="switchTab('gestion')">Gestion agence</button>
+      <button class="tab" data-tab="pdf" onclick="switchTab('pdf')">PDF de sortie</button>
+    </div>
+
+    <!-- TAB COCKPIT -->
+    <div class="tab-content active" id="tab-cockpit">
+      <p class="tab-explainer">Page d'accueil du cockpit. Ton identité agence en haut, trois portes d'entrée. Lié à ton numéro ORIAS — un confrère ne peut pas l'utiliser à ta place.</p>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
+          <div class="mockup-url">cockpit.votre-agence.local</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mu-mdp-header">
+            <div class="agent-photo">FB</div>
+            <div class="agent-info">
+              <div class="agent-name">[NOM DE L'AGENT]</div>
+              <div class="agent-meta">Votre Agence · ORIAS n°XXXXXXXX</div>
+            </div>
+            <div class="header-spacer"></div>
+            <div class="header-pill">Licence active · V1</div>
+          </div>
+          <div class="mu-cockpit-main">
+            <div class="mu-cockpit-greeting">Bonjour [Prénom]</div>
+            <div class="mu-cockpit-title">Que voulez-vous faire aujourd'hui ?</div>
+            <div class="mu-univers-grid">
+              <div class="mu-univers-card production">
+                <div class="uc-icon">
+                  <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="11" stroke="#b8945f" stroke-width="2.2" fill="none"/>
+                    <circle cx="16" cy="16" r="6" stroke="#b8945f" stroke-width="2.2" fill="none"/>
+                    <circle cx="16" cy="16" r="2" fill="#b8945f"/>
+                  </svg>
+                </div>
+                <div class="uc-title">PRODUCTION</div>
+                <div class="uc-desc">Souscrire un nouveau contrat — Particulier ou Pro</div>
+                <div class="uc-count">5 modules disponibles</div>
+              </div>
+              <div class="mu-univers-card">
+                <div class="uc-icon">
+                  <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 4 L4 8 L4 16 C4 23 9.5 28.5 16 30 C22.5 28.5 28 23 28 16 L28 8 Z" stroke="#4a5a72" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                    <path d="M16 12 L16 18 M16 22 L16 22.5" stroke="#4a5a72" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="uc-title">SINISTRE</div>
+                <div class="uc-desc">Ouvrir un dossier — Particulier ou Pro</div>
+                <div class="uc-count">2 modules disponibles</div>
+              </div>
+              <div class="mu-univers-card">
+                <div class="uc-icon">
+                  <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+                    <rect x="6" y="4" width="20" height="24" rx="2" stroke="#4a5a72" stroke-width="2.2" fill="none"/>
+                    <path d="M11 11 L21 11 M11 16 L21 16 M11 21 L17 21" stroke="#4a5a72" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="uc-title">GESTION AGENCE</div>
+                <div class="uc-desc">Livret bienvenue, CGV, mandat ORIAS</div>
+                <div class="uc-count">1 module disponible</div>
+              </div>
+            </div>
+          </div>
+          <div class="mockup-watermark">© Laurence Borras — L'Rénov IA Studio</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB PRODUCTION -->
+    <div class="tab-content" id="tab-production">
+      <p class="tab-explainer">Univers Production avec deux sous-onglets : Particulier et Professionnel. Les deux modules en vert (Avenant Annuel BTP et Recueil RC Pro BTP) sont déjà livrés et opérationnels.</p>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
+          <div class="mockup-url">cockpit.votre-agence.local/production</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mu-mdp-header">
+            <div class="agent-photo">FB</div>
+            <div class="agent-info">
+              <div class="agent-name">[NOM DE L'AGENT]</div>
+              <div class="agent-meta">Votre Agence · ORIAS n°XXXXXXXX</div>
+            </div>
+            <div class="header-spacer"></div>
+            <div class="header-pill">Production</div>
+          </div>
+          <div class="mu-univers-page">
+            <div class="mu-back">← Retour au cockpit</div>
+            <div class="mu-univers-title">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none" style="vertical-align:-4px;margin-right:8px;">
+                <circle cx="16" cy="16" r="11" stroke="#2b3a4f" stroke-width="2.2" fill="none"/>
+                <circle cx="16" cy="16" r="6" stroke="#2b3a4f" stroke-width="2.2" fill="none"/>
+                <circle cx="16" cy="16" r="2" fill="#2b3a4f"/>
+              </svg>Production
+            </div>
+            <div class="mu-univers-lead">Souscriptions — éléments clés pour établir un tarif et aller jusqu'au contrat.</div>
+            <div class="mu-subtabs">
+              <div class="mu-subtab">Particulier</div>
+              <div class="mu-subtab active">Professionnel</div>
+            </div>
+            <div class="mu-tools-grid">
+              <div class="mu-tool featured">
+                <div class="t-icon">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                    <path d="M4 28 L4 14 L16 6 L28 14 L28 28 Z" stroke="#b8945f" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                    <path d="M12 28 L12 20 L20 20 L20 28" stroke="#b8945f" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="t-name">Avenant Annuel BTP</div>
+                <div class="t-tag">Disponible · V1</div>
+              </div>
+              <div class="mu-tool featured">
+                <div class="t-icon">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 3 L5 7 L5 15 C5 22 10 27 16 29 C22 27 27 22 27 15 L27 7 Z" stroke="#b8945f" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                    <path d="M11 16 L14.5 19.5 L21 13" stroke="#b8945f" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="t-name">Recueil RC Pro BTP</div>
+                <div class="t-tag">Disponible · V1</div>
+              </div>
+              <div class="mu-tool">
+                <div class="t-icon">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                    <rect x="5" y="10" width="22" height="16" rx="2" stroke="#2b3a4f" stroke-width="2" fill="none"/>
+                    <path d="M11 10 L11 7 C11 5.5 12 5 13 5 L19 5 C20 5 21 5.5 21 7 L21 10" stroke="#2b3a4f" stroke-width="2" fill="none"/>
+                    <path d="M5 17 L27 17" stroke="#2b3a4f" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div class="t-name">RC Pro classique</div>
+                <div class="t-tag">V1 · à construire</div>
+              </div>
+              <div class="mu-tool">
+                <div class="t-icon">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                    <rect x="6" y="6" width="9" height="22" stroke="#2b3a4f" stroke-width="2" fill="none"/>
+                    <rect x="17" y="11" width="9" height="17" stroke="#2b3a4f" stroke-width="2" fill="none"/>
+                    <path d="M9 11 L12 11 M9 15 L12 15 M9 19 L12 19 M20 16 L23 16 M20 20 L23 20" stroke="#2b3a4f" stroke-width="1.5"/>
+                  </svg>
+                </div>
+                <div class="t-name">Multirisque Pro</div>
+                <div class="t-tag">V1 · à construire</div>
+              </div>
+              <div class="mu-tool">
+                <div class="t-icon">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                    <path d="M3 21 L3 16 L7 11 L25 11 L29 16 L29 21" stroke="#2b3a4f" stroke-width="2" fill="none" stroke-linejoin="round"/>
+                    <path d="M3 21 L29 21 L29 24 L26 24 L26 21 M3 21 L3 24 L6 24 L6 21" stroke="#2b3a4f" stroke-width="2" fill="none" stroke-linejoin="round"/>
+                    <circle cx="9" cy="22" r="2.5" stroke="#2b3a4f" stroke-width="1.5" fill="none"/>
+                    <circle cx="23" cy="22" r="2.5" stroke="#2b3a4f" stroke-width="1.5" fill="none"/>
+                  </svg>
+                </div>
+                <div class="t-name">Véhicule Pro / VUL</div>
+                <div class="t-tag">V2</div>
+              </div>
+              <div class="mu-tool">
+                <div class="t-icon">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="11" r="5" stroke="#2b3a4f" stroke-width="2" fill="none"/>
+                    <path d="M6 27 C6 21 10 18 16 18 C22 18 26 21 26 27" stroke="#2b3a4f" stroke-width="2" fill="none" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="t-name">Homme-clé / Associés</div>
+                <div class="t-tag">V2</div>
+              </div>
+            </div>
+          </div>
+          <div class="mockup-watermark">© Laurence Borras — L'Rénov IA Studio</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB SINISTRE -->
+    <div class="tab-content" id="tab-sinistre">
+      <p class="tab-explainer">Côté assuré, parcours déclaration sinistre. Court, fluide, digeste — sans inonder l'assuré déjà secoué. Encadré bleu de réassurance, signature en sortie, ORIAS dans le PDF.</p>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
+          <div class="mockup-url">votre-agence.local/sinistre/dde?ref=BRD-2026-0517</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mu-form-page">
+            <div class="mu-form-progress">
+              <div class="mu-form-step done"></div>
+              <div class="mu-form-step done"></div>
+              <div class="mu-form-step active"></div>
+              <div class="mu-form-step"></div>
+              <div class="mu-form-step"></div>
+            </div>
+            <div class="mu-form-h">Déclaration de dégât des eaux</div>
+            <div class="mu-form-sub">Étape 3 sur 5 — Vous pouvez interrompre à tout moment, vos données restent sur votre poste.</div>
+            <div class="mu-info-box">
+              <svg width="16" height="16" viewBox="0 0 32 32" fill="none" style="vertical-align:-3px;margin-right:6px;flex-shrink:0;">
+                <circle cx="16" cy="16" r="13" stroke="#4a5a72" stroke-width="2.2" fill="none"/>
+                <circle cx="16" cy="10" r="1.5" fill="#4a5a72"/>
+                <path d="M16 14 L16 23" stroke="#4a5a72" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span>Prenez votre temps. L'objectif : ouvrir votre dossier proprement avec les éléments essentiels. Les compléments éventuels seront demandés ensuite.</span>
+            </div>
+            <div class="mu-field">
+              <label>Date du constat</label>
+              <div class="mu-input filled">02 mai 2026</div>
+            </div>
+            <div class="mu-field">
+              <label>Origine de la fuite</label>
+              <div class="mu-radio-group">
+                <span class="mu-radio">Toiture</span>
+                <span class="mu-radio active">Canalisation</span>
+                <span class="mu-radio">Voisin</span>
+                <span class="mu-radio">Copropriété</span>
+              </div>
+            </div>
+            <div class="mu-field">
+              <label>Pièces touchées et dégâts visibles</label>
+              <div class="mu-textarea-small">Cuisine, salle de bain et entrée — sol stratifié gondolé sur ~12 m², papier peint décollé sur deux pans de mur. Plombier intervenu le 02/05.</div>
+            </div>
+            <div class="mu-cta-btn">Étape suivante →</div>
+          </div>
+          <div class="mockup-watermark">© Laurence Borras — L'Rénov IA Studio</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB GESTION -->
+    <div class="tab-content" id="tab-gestion">
+      <p class="tab-explainer">Gestion agence — tout ce qui n'est ni production ni sinistre : livret de bienvenue post-souscription, CGV à la demande, mandat ORIAS, courriers de relance. Envoyé en lien unique, signé si besoin.</p>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
+          <div class="mockup-url">cockpit.votre-agence.local/gestion</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mu-mdp-header">
+            <div class="agent-photo">FB</div>
+            <div class="agent-info">
+              <div class="agent-name">[NOM DE L'AGENT]</div>
+              <div class="agent-meta">Votre Agence · ORIAS n°XXXXXXXX</div>
+            </div>
+            <div class="header-spacer"></div>
+            <div class="header-pill">Gestion agence</div>
+          </div>
+          <div class="mu-gestion">
+            <div class="mu-back">← Retour au cockpit</div>
+            <div class="mu-univers-title">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none" style="vertical-align:-4px;margin-right:8px;">
+                <rect x="6" y="4" width="20" height="24" rx="2" stroke="#2b3a4f" stroke-width="2.2" fill="none"/>
+                <path d="M11 11 L21 11 M11 16 L21 16 M11 21 L17 21" stroke="#2b3a4f" stroke-width="2" stroke-linecap="round"/>
+              </svg>Gestion agence
+            </div>
+            <div class="mu-univers-lead">Onboarding nouveaux clients, documents légaux, courriers types — tout ce qui s'envoie en dehors d'un risque.</div>
+            <div class="mu-gestion-grid">
+              <div class="mu-gestion-card welcome">
+                <div class="gc-icon">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                    <rect x="5" y="11" width="22" height="16" rx="1" stroke="#b8945f" stroke-width="2.2" fill="none"/>
+                    <path d="M5 11 L16 4 L27 11" stroke="#b8945f" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                    <path d="M11 27 L11 18 L21 18 L21 27" stroke="#b8945f" stroke-width="2.2" fill="none"/>
+                  </svg>
+                </div>
+                <div class="gc-title">Livret de bienvenue</div>
+                <div class="gc-desc">Envoi post-souscription. Présentation agence, vos engagements, contacts utiles, premiers réflexes.</div>
+              </div>
+              <div class="mu-gestion-card">
+                <div class="gc-icon">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                    <path d="M8 3 L20 3 L26 9 L26 29 L8 29 Z" stroke="#2b3a4f" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                    <path d="M20 3 L20 9 L26 9" stroke="#2b3a4f" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                    <path d="M12 16 L22 16 M12 20 L22 20 M12 24 L18 24" stroke="#2b3a4f" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="gc-title">CGV / Conditions générales</div>
+                <div class="gc-desc">Document à la demande, envoyé en lien unique avec signature pour traçabilité.</div>
+              </div>
+              <div class="mu-gestion-card">
+                <div class="gc-icon">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                    <rect x="5" y="6" width="22" height="22" rx="2" stroke="#2b3a4f" stroke-width="2.2" fill="none"/>
+                    <path d="M11 6 L11 3 M21 6 L21 3" stroke="#2b3a4f" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M11 18 L14 21 L21 14" stroke="#2b3a4f" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="gc-title">Mandat ORIAS</div>
+                <div class="gc-desc">Information légale et mandat de gestion — pré-rempli à votre nom et votre numéro ORIAS.</div>
+              </div>
+              <div class="mu-gestion-card">
+                <div class="gc-icon">
+                  <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+                    <rect x="4" y="8" width="24" height="18" rx="2" stroke="#2b3a4f" stroke-width="2.2" fill="none"/>
+                    <path d="M4 10 L16 19 L28 10" stroke="#2b3a4f" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="gc-title">Courriers types</div>
+                <div class="gc-desc">Demande de pièces, relance, résiliation, accusé de réception. Pré-remplis et envoyés par mail à l'assuré.</div>
+              </div>
+            </div>
+          </div>
+          <div class="mockup-watermark">© Laurence Borras — L'Rénov IA Studio</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB PDF -->
+    <div class="tab-content" id="tab-pdf">
+      <p class="tab-explainer">PDF généré en fin de parcours. Horodaté, signé, avec ton numéro ORIAS injecté automatiquement. C'est ce que reçoit l'assuré et c'est ce que tu reçois en retour par mail, prêt à être saisi dans ton logiciel compagnie.</p>
+      <div class="mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dots"><span></span><span></span><span></span></div>
+          <div class="mockup-url">recueil-rc-pro-dupont.pdf</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mu-pdf-wrap">
+            <div class="mu-pdf">
+              <div class="mu-pdf-header">
+                <div class="pdfh-tag">Votre compagnie d'assurance</div>
+                <div class="pdfh-title">Recueil de données — RC Pro classique</div>
+              </div>
+              <div class="mu-pdf-body">
+                <div class="mu-pdf-section">
+                  <div class="pdfs-title">Identification du prospect</div>
+                  <div class="mu-pdf-row"><div class="pdf-label">Société</div><div class="pdf-value">DUPONT Conseil EURL</div></div>
+                  <div class="mu-pdf-row"><div class="pdf-label">SIRET</div><div class="pdf-value">912 345 678 00012</div></div>
+                  <div class="mu-pdf-row"><div class="pdf-label">Activité</div><div class="pdf-value">Conseil en stratégie d'entreprise</div></div>
+                  <div class="mu-pdf-row"><div class="pdf-label">CA HT (12 mois)</div><div class="pdf-value">85 000 €</div></div>
+                  <div class="mu-pdf-row"><div class="pdf-label">Sous-traitance</div><div class="pdf-value">Non</div></div>
+                </div>
+                <div class="mu-pdf-section">
+                  <div class="pdfs-title">Garanties souhaitées</div>
+                  <div class="mu-pdf-row"><div class="pdf-label">RC exploitation</div><div class="pdf-value">Standard — 1 500 000 €</div></div>
+                  <div class="mu-pdf-row"><div class="pdf-label">RC professionnelle</div><div class="pdf-value">Standard — 500 000 €</div></div>
+                  <div class="mu-pdf-row"><div class="pdf-label">Franchise souhaitée</div><div class="pdf-value">500 €</div></div>
+                </div>
+                <div class="mu-pdf-sig">
+                  <div class="sig-block">
+                    <div class="sig-label">Signature de l'assuré</div>
+                    <div class="sig-line"><span class="sig-stroke">JD</span></div>
+                  </div>
+                  <div class="sig-block">
+                    <div class="sig-label">Date</div>
+                    <div class="sig-line">02 mai 2026</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mu-pdf-footer">
+                <span>Document horodaté · Réf BRD-2026-0517</span>
+                <span class="pdf-orias">[NOM DE L'AGENT] · ORIAS n°XXXXXXXX</span>
+              </div>
+            </div>
+          </div>
+          <div class="mockup-watermark">© Laurence Borras — L'Rénov IA Studio</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- SECTION 3 : COMMENT ÇA MARCHE                                 -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<section id="parcours" class="dark-bg">
+  <div class="section-inner">
+    <div class="section-tag">Le parcours</div>
+    <h1 class="section-title">
+      Du clic prospect <span class="gold">à la signature retour</span>.
+    </h1>
+    <p class="section-lead">
+      Quatre étapes. Aucune donnée ne quitte le navigateur du prospect tant qu'il n'a pas choisi lui-même de l'envoyer. Pas de base de données. Pas de stockage centralisé. Pas de SaaS tiers obligatoire.
+    </p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="fs-num">1</div>
+        <div class="fs-icon">
+          <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="11" stroke="#e8aa5c" stroke-width="2.2" fill="none"/>
+            <circle cx="16" cy="16" r="6" stroke="#e8aa5c" stroke-width="2.2" fill="none"/>
+            <circle cx="16" cy="16" r="2" fill="#e8aa5c"/>
+          </svg>
+        </div>
+        <div class="fs-title">Tu personnalises</div>
+        <div class="fs-desc">Tu ouvres un module dans ton cockpit, le pré-remplis au nom du prospect (civilité, nom, n° contrat, mail retour), envoies le lien.</div>
+      </div>
+      <div class="flow-step">
+        <div class="fs-num">2</div>
+        <div class="fs-icon">
+          <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+            <path d="M6 6 L20 6 L26 12 L26 28 L6 28 Z" stroke="#e8aa5c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+            <path d="M20 6 L20 12 L26 12" stroke="#e8aa5c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+            <path d="M11 19 L21 19 M11 23 L18 23" stroke="#e8aa5c" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="fs-title">Le prospect remplit</div>
+        <div class="fs-desc">À son rythme, depuis chez lui. Ses données restent dans son navigateur — pas de cloud, pas de serveur, pas de tracking.</div>
+      </div>
+      <div class="flow-step">
+        <div class="fs-num">3</div>
+        <div class="fs-icon">
+          <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+            <path d="M5 4 L5 28 L27 28 L27 11 L20 4 Z" stroke="#e8aa5c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+            <path d="M20 4 L20 11 L27 11" stroke="#e8aa5c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+            <path d="M10 18 L14 22 L22 14" stroke="#e8aa5c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="fs-title">Il signe et génère</div>
+        <div class="fs-desc">Signature canvas, PDF horodaté avec ton ORIAS, mail de retour pré-rempli — il n'a qu'à cliquer pour te l'envoyer.</div>
+      </div>
+      <div class="flow-step">
+        <div class="fs-num">4</div>
+        <div class="fs-icon">
+          <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="7" width="26" height="19" rx="2" stroke="#e8aa5c" stroke-width="2.2" fill="none"/>
+            <path d="M3 9 L16 19 L29 9" stroke="#e8aa5c" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="fs-title">Tu reçois</div>
+        <div class="fs-desc">Le dossier complet arrive dans ta boîte mail, signé, avec ses pièces jointes. Plus qu'à le saisir dans ton logiciel compagnie.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- SECTION 4 : TARIF (publics + Pour toi + Deal Ambassadeur)     -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<section id="tarif" class="alt-bg">
+  <div class="section-inner">
+    <div class="section-tag">Les tarifs</div>
+    <h1 class="section-title">
+      La grille standard, et <span class="gold">ce qu'on te propose</span>.
+    </h1>
+    <p class="section-lead">
+      D'abord la grille publique du Système Agence Assureur — la même pour toutes les agences qui achètent le produit. Ensuite, ce qu'on te propose à toi en tant que premier client.
+    </p>
+
+    <!-- GRILLE PUBLIQUE -->
+    <div class="tarif-public">
+      <div class="tarif-pub-card">
+        <div class="tpc-tag">V1 Standard</div>
+        <div class="tpc-title">Système Agence Assureur</div>
+        <div class="tpc-price">990 € <span class="small">HT setup</span></div>
+        <div class="tpc-licence">+ 490 € HT/an de licence</div>
+        <div class="tpc-for">Cockpit · 8 modules · Bascule envoi assuré ou saisie directe · Signature canvas · Branding ORIAS auto · 2 réunions de 1h/an.</div>
+      </div>
+      <div class="tarif-pub-card">
+        <div class="tpc-tag">V2 Expert</div>
+        <div class="tpc-title">V1 + parcours combinés</div>
+        <div class="tpc-price">1 890 € <span class="small">HT setup</span></div>
+        <div class="tpc-licence">+ 990 € HT/an de licence</div>
+        <div class="tpc-for">Tout V1 + 25-30 modules + parcours combinés + visite annuelle + présentation agence + mises à jour réglementaires + support prioritaire.</div>
+      </div>
+      <div class="tarif-pub-card">
+        <div class="tpc-tag">Migration V1 → V2</div>
+        <div class="tpc-title">Pour les V1 qui basculent</div>
+        <div class="tpc-price">+ 900 € <span class="small">HT</span></div>
+        <div class="tpc-licence">Bascule licence à 990 €/an</div>
+        <div class="tpc-for">Pour un client qui démarre en V1 et souhaite passer Expert plus tard. Préserve les modules déjà déployés.</div>
+      </div>
+    </div>
+
+    <!-- POUR TOI -->
+    <div class="tarif-toi">
+      <span class="tt-pill">Pour toi · Tarif pilote</span>
+      <div class="tt-title">
+        En tant que premier client : <span class="gold">690 €</span> au lieu de 990 €<br>+ <span class="gold">390 €/an</span> au lieu de 490 €.
+      </div>
+      <p class="tt-lead">
+        En contrepartie de ta participation à 5 sessions de co-construction et au test des versions intermédiaires avant déploiement aux clients suivants. Soit -30 % sur le setup et -20 % sur la licence.
+      </p>
+
+      <div class="tarif-toi-grid">
+        <div class="tarif-toi-card">
+          <div class="ttc-label">Setup à la signature</div>
+          <div class="ttc-price">690 € <span class="small">HT</span></div>
+          <div class="ttc-strike">Tarif standard : 990 € HT</div>
+          <div class="ttc-detail">Acompte 50 % · solde à la livraison</div>
+        </div>
+        <div class="tarif-toi-card">
+          <div class="ttc-label">Licence annuelle</div>
+          <div class="ttc-price">390 € <span class="small">HT/an</span></div>
+          <div class="ttc-strike">Tarif standard : 490 € HT/an</div>
+          <div class="ttc-detail">Facturée à l'anniversaire</div>
+        </div>
+      </div>
+
+      <div class="tarif-includes">
+        <div class="ti-title">Inclus dans la licence annuelle V1</div>
+        <ul>
+          <li>Maintenance technique et hébergement fonctionnel</li>
+          <li>Mises à jour réglementaires (DDA, ORIAS, formulaires) — 2x/an</li>
+          <li>Corrections de bugs prioritaires · support email sous 48h</li>
+          <li>2 réunions annuelles de mise au point — 1h chacune</li>
+          <li>2 ajustements mineurs intégrés par an</li>
+          <li>Code de licence par agence lié à ton numéro ORIAS</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DEAL AMBASSADEUR -->
+    <div class="deal-ambassadeur">
+      <span class="da-tag">Le deal Ambassadeur</span>
+      <div class="da-title">
+        Et si tu m'apportes 3 clients dans les 6 mois.
+      </div>
+      <p class="da-pitch">
+        Le deal est simple. <strong>Tarif pilote 690 €</strong> pour toi à la signature.
+        Si tu m'apportes <strong>3 confrères qui signent une mission équivalente dans les 6 mois</strong>, tu passes au palier 2 et la <span class="gold">V2 Expert te revient gratuite</span>.
+      </p>
+
+      <div class="da-list">
+        <div class="dl-title">Au palier 2, tu obtiens</div>
+        <ul>
+          <li><strong>Migration V2 Expert offerte</strong> — valeur 1 890 € HT</li>
+          <li><strong>Licence V2 au tarif pilote pérenne 690 € HT/an</strong> au lieu de 990 € HT/an, à vie tant que la licence reste active (économie 300 €/an)</li>
+          <li><strong>Accompagnement IA continu</strong> — 4 points trimestriels d'1h + 2 sessions de formation IA par an + 6h de support IA dédié sur l'année (Claude, Mistral, autres outils)</li>
+          <li><strong>Statut bêta testeur permanent</strong> — accès gratuit aux évolutions et aux nouveaux modules à vie tant que la licence V2 reste active</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- SECTION 5 : SUIVANT                                            -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<section id="suivant" class="dark-bg">
+  <div class="section-inner">
+    <div class="section-tag">Suivant</div>
+    <h1 class="section-title">
+      Du <span class="gold">go</span> à la livraison.
+    </h1>
+    <p class="section-lead">
+      Trois étapes. Démarrage immédiat dès validation. Tu pilotes à chaque étape — rien ne bouge sans ton arbitrage.
+    </p>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="sc-num">1</div>
+        <div class="sc-title">On valide ensemble</div>
+        <div class="sc-desc">Tu m'appelles pour confirmer ou ajuster un point. Devis officiel Pennylane généré dans la foulée. Signature électronique ou papier au choix.</div>
+      </div>
+      <div class="step-card">
+        <div class="sc-num">2</div>
+        <div class="sc-title">On construit ensemble</div>
+        <div class="sc-desc">Cinq sessions de co-construction d'1h. On arbitre ensemble le périmètre exact des 8 modules et le wording côté assuré. Tu testes chaque version intermédiaire — bêta testeur du produit que tu vendras à tes confrères.</div>
+      </div>
+      <div class="step-card">
+        <div class="sc-num">3</div>
+        <div class="sc-title">On livre et on lance</div>
+        <div class="sc-desc">Cockpit installé sur ton poste, code de licence ORIAS injecté, formation prise en main 1h. La licence annuelle démarre à la livraison.</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 36px; padding: 22px 28px; background: rgba(212,137,58,0.08); border: 1px solid rgba(212,137,58,0.3); border-radius: 12px;">
+      <div style="font-size: 11px; color: var(--gold-light); text-transform: uppercase; letter-spacing: 1.4px; font-weight: 700; margin-bottom: 10px;">Modalités de paiement</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div>
+          <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">À la signature</div>
+          <div style="font-size: 22px; font-weight: 800; color: var(--white); line-height: 1.1;">540 € HT</div>
+          <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px;">50 % setup (345 €) + 50 % licence (195 €)</div>
+        </div>
+        <div>
+          <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">À la livraison</div>
+          <div style="font-size: 22px; font-weight: 800; color: var(--white); line-height: 1.1;">540 € HT</div>
+          <div style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px;">Solde : 50 % setup (345 €) + 50 % licence (195 €)</div>
+        </div>
+      </div>
+      <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: rgba(255,255,255,0.78);">
+        <strong style="color: var(--gold-light);">Total mission V1 : 1 080 € HT</strong> — soit 100 % du setup pilote (690 €) + 100 % de la licence pilote première année (390 €).
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- SECTION 6 : ANNEXES — accordéon                                -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<section class="alt-bg" id="annexes">
+  <div class="section-inner">
+    <div class="section-tag">Annexes · Engagements</div>
+    <h1 class="section-title">
+      Le cadre légal, <span class="gold">en clair</span>.
+    </h1>
+    <p class="section-lead">
+      Les engagements qui complètent cette proposition. Le détail intégral est repris dans les Conditions Générales de Vente fournies au devis officiel.
+    </p>
+
+    <div class="accordion">
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span>RGPD — Conformité par construction</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="acc-content">
+          <p>Le Système Agence Assureur ne stocke aucune donnée prospect en base ni sur serveur. Les modules sont des fichiers HTML statiques qui s'exécutent dans le navigateur du prospect. Aucune donnée ne quitte le poste du prospect tant qu'il n'a pas explicitement choisi de l'envoyer par sa propre messagerie. L'Rénov IA Studio n'est ni responsable de traitement ni sous-traitant au sens du RGPD — l'agence reste seule responsable des données qu'elle reçoit dans son SI compagnie habituel.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span>ORIAS — Identification réglementaire</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="acc-content">
+          <p>Tous les exports PDF générés par les modules portent automatiquement la mention ORIAS de l'agence (n°XXXXXXXX). Le code de licence est lié à ce numéro ORIAS et vérifié au démarrage du cockpit. Cette règle empêche un confrère d'utiliser une licence achetée par un autre — un mauvais ORIAS dans un export engage la responsabilité de l'agence concernée.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span>DDA — Devoir de conseil tracé</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="acc-content">
+          <p>Chaque parcours souscription intègre un bloc « Exigences et besoins » conforme à la Directive Distribution Assurance. Le PDF de sortie est horodaté et signé par l'assuré, garantissant la traçabilité du recueil de besoins et du conseil délivré. Les modules sont validés par un courtier conformité ou avocat assurance lors de la finalisation V1.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span>Propriété intellectuelle</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="acc-content">
+          <p>Le Système Agence Assureur, ses modules, ses simulateurs et ses interfaces graphiques sont la propriété intellectuelle exclusive de Laurence Borras — L'Rénov IA Studio. La licence accordée à l'agence est non exclusive, non transférable et non cessible. L'agence est propriétaire de son cockpit personnalisé (logo, photo, ORIAS, données injectées) — Laurence Borras opère l'infrastructure technique. Tout export PDF généré par un module porte la mention « Édité par L'Rénov IA Studio » en footer légal.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span>Aucun SaaS tiers obligatoire</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="acc-content">
+          <p>Le cockpit fonctionne en local sur le poste de l'agent, sans dépendance à Make, Mistral, Notion, YouSign, Stripe ou tout autre service tiers. Aucun coût SaaS additionnel n'est à supporter par l'agence pour faire fonctionner le système. Cette singularité distingue le palier Assurance Pro des autres déclinaisons sectorielles de L'Rénov IA Studio.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span>Conditions Générales de Vente</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="acc-content">
+          <p>Confidentialité réciproque pendant 3 ans après la fin de la mission. Validité de la proposition : 30 jours calendaires. Avenant obligatoire pour tout changement de périmètre après signature. Pénalités de retard de paiement : 3 fois le taux légal + indemnité forfaitaire de 40 € (B2B, art. L441-10 Code de commerce). Responsabilité plafonnée au montant HT de la prestation. Juridiction : Tribunal judiciaire de Bordeaux. Conditions Générales de Vente complètes annexées au devis officiel Pennylane.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span>Régime fiscal — TVA</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="acc-content">
+          <p>L'Rénov IA Studio est exploité en franchise de TVA — article 293 B du CGI. Les montants HT correspondent aux montants nets à régler. SIRET 912 942 869 00013 · SIREN 912 942 869.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- FOOTER                                                        -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="fb-name">L'Rénov IA Studio</div>
+        <div class="fb-tag">Studio d'architecture de systèmes IA pour secteurs réglementés.<br>Laurence Borras · Votre Ville, Gironde.</div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:laurence@lrenov-ia.studio">laurence@lrenov-ia.studio</a>
+        <a href="tel:+33609225711">+33 6 09 22 57 11</a>
+        <a href="https://lrenov-ia.studio" target="_blank">lrenov-ia.studio</a>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <p>SIRET 912 942 869 00013</p>
+        <p>NDA Formation 75331795533</p>
+        <p>Tribunal judiciaire de Bordeaux</p>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <button class="btn-fp" onclick="window.print()">
+        <svg width="14" height="14" viewBox="0 0 32 32" fill="none" style="vertical-align:-2px;margin-right:6px;">
+          <rect x="9" y="4" width="14" height="9" stroke="currentColor" stroke-width="2.2" fill="none"/>
+          <rect x="5" y="13" width="22" height="11" rx="2" stroke="currentColor" stroke-width="2.2" fill="none"/>
+          <rect x="9" y="20" width="14" height="8" stroke="currentColor" stroke-width="2.2" fill="none"/>
+          <circle cx="22" cy="17" r="1" fill="currentColor"/>
+        </svg>Imprimer cette proposition
+      </button>
+    </div>
+
+    <div class="footer-legal">
+      Proposition Système Agence Assureur — Démo générique · Votre compagnie d'assurance · Votre Agence · ORIAS n°XXXXXXXX<br>
+      Préparée par Laurence Borras — L'Rénov IA Studio · 5 mai 2026 · Validité 30 jours
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- JS                                                             -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<script>
+// ───── ONGLETS DES ÉCRANS ─────
+function switchTab(tabId) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.querySelector('.tab[data-tab="' + tabId + '"]').classList.add('active');
+  document.getElementById('tab-' + tabId).classList.add('active');
+}
+
+// Click sur une carte "Ce qu'on propose" → scroll vers les écrans + active le bon onglet
+function goToTab(tabId) {
+  // Mapping carte → onglet
+  const map = { 'cockpit': 'cockpit', 'production': 'production', 'sinistre': 'sinistre', 'gestion': 'gestion' };
+  const target = map[tabId] || tabId;
+  switchTab(target);
+  document.getElementById('ecrans').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ───── ACCORDÉON ─────
+function toggleAcc(btn) {
+  const item = btn.closest('.acc-item');
+  item.classList.toggle('open');
+}
+
+// ───── NAV ACTIVE STATE AU SCROLL ─────
+const sections = document.querySelectorAll('section[id], header.hero');
+const navLinks = document.querySelectorAll('.nav-link');
+function updateActiveNav() {
+  const scrollY = window.scrollY + 120;
+  let current = '';
+  sections.forEach(sec => {
+    if (sec.offsetTop <= scrollY) current = sec.id;
+  });
+  navLinks.forEach(link => {
+    link.style.color = link.getAttribute('href') === '#' + current
+      ? 'var(--gold-light)'
+      : '';
+  });
+}
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
+</script>
+
+</body>
+</html>

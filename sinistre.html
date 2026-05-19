@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sinistre — Cockpit Agent Général IARD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bleu: #2b3a4f;
+  --bleu-mid: #4a5a72;
+  --bleu-clair: #e8ecf2;
+  --bleu-clair-2: #eaf2fb;
+  --vert: #b8945f;
+  --vert-clair: #f5efe5;
+  --vert-mid: #e8dcc4;
+  --gris: #5a5f68;
+  --gris-clair: #f5f5f3;
+  --gris-mid: #d4d8de;
+  --border: #d4d8de;
+  --noir: #1f2632;
+  --blanc: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--gris-clair);
+  color: var(--noir);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* TOPBAR */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 56px;
+  background: var(--blanc);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 24px;
+  z-index: 100;
+  box-shadow: 0 1px 0 rgba(27,62,111,0.04);
+}
+.topbar-left { display: flex; align-items: center; gap: 16px; }
+.topbar-logo {
+  width: 32px; height: 32px;
+  background: var(--bleu-clair);
+  border-radius: 6px;
+  padding: 3px;
+}
+.topbar-logo img { width: 100%; height: 100%; object-fit: contain; }
+.topbar-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 16px;
+  color: var(--bleu);
+}
+.topbar-title span { color: var(--vert); font-style: italic; }
+.topbar-divider { width: 1px; height: 24px; background: var(--border); }
+.topbar-breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--gris);
+}
+.topbar-breadcrumb a {
+  color: var(--gris); text-decoration: none;
+  transition: color 0.2s;
+}
+.topbar-breadcrumb a:hover { color: var(--vert); }
+.topbar-breadcrumb b { color: var(--bleu); font-weight: 600; }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.topbar-status {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--bleu);
+  padding: 6px 12px;
+  background: var(--vert-clair);
+  border: 1px solid var(--vert-mid);
+  border-radius: 100px;
+  font-weight: 500;
+}
+.topbar-status .dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--vert);
+  box-shadow: 0 0 6px rgba(61,174,43,0.5);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% {opacity:1} 50% {opacity:0.4} }
+.topbar-user {
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 12px 4px 4px;
+  background: var(--gris-clair);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 13px; color: var(--bleu); font-weight: 500;
+}
+.topbar-user-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iIzJiM2E0ZiIvPjx0ZXh0IHg9IjUwIiB5PSI2MiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjQwIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5KRDwvdGV4dD48L3N2Zz4=');
+  background-size: cover; background-position: center 20%;
+  border: 1px solid var(--border);
+}
+
+main { padding-top: 56px; }
+
+/* BANDEAU CO-CONSTRUCTION */
+.banner-coconstruction {
+  position: fixed;
+  top: 56px;
+  left: 0; right: 0;
+  z-index: 95;
+  background: linear-gradient(90deg, var(--vert-clair) 0%, var(--bleu-clair) 100%);
+  border-bottom: 1px solid var(--vert-mid);
+  padding: 10px 24px;
+}
+.banner-coconstruction-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--bleu);
+  text-align: center;
+}
+.banner-coconstruction-icon {
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  width: 24px; height: 24px;
+  background: var(--vert);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(61,174,43,0.3);
+}
+.banner-coconstruction-icon svg {
+  width: 13px; height: 13px;
+  stroke: white; fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.banner-coconstruction-text {
+  font-weight: 500;
+}
+.banner-coconstruction-text b {
+  font-weight: 700;
+  color: var(--vert);
+  letter-spacing: 0.3px;
+}
+/* Décale le contenu sous le bandeau */
+main.with-banner { padding-top: 100px; }
+@media (max-width: 768px) {
+  .banner-coconstruction { padding: 8px 16px; }
+  .banner-coconstruction-inner { font-size: 12px; gap: 8px; flex-wrap: wrap; }
+  main.with-banner { padding-top: 110px; }
+}
+
+/* SUB-HEADER */
+.sub-header {
+  background: linear-gradient(180deg, var(--bleu-clair-2) 0%, var(--blanc) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 56px 48px 48px;
+}
+.sub-header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 48px;
+  align-items: end;
+}
+.sub-header-left { position: relative; }
+
+.sub-header-icon {
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  width: 64px; height: 64px;
+  background: var(--bleu);
+  border-radius: 16px;
+  box-shadow: 0 12px 28px rgba(27,62,111,0.25);
+  margin-bottom: 24px;
+}
+.sub-header-icon svg {
+  width: 32px; height: 32px;
+  stroke: white; fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--vert);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.eyebrow::before {
+  content: '';
+  width: 32px; height: 2px;
+  background: var(--vert);
+}
+
+.sub-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(44px, 5.5vw, 72px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -1.5px;
+  color: var(--bleu);
+  margin-bottom: 12px;
+}
+.sub-tagline {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--vert);
+  margin-bottom: 20px;
+}
+.sub-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--gris);
+  max-width: 720px;
+}
+
+/* Stats */
+.sub-header-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 220px;
+}
+.stat-card {
+  background: var(--blanc);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(27,62,111,0.05);
+}
+.stat-card-value {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  color: var(--bleu);
+  line-height: 1;
+}
+.stat-card-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gris);
+  text-align: right;
+  font-weight: 500;
+}
+
+/* TOOLBAR */
+.toolbar {
+  background: var(--blanc);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+}
+.toolbar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+}
+.toolbar-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gris);
+  font-weight: 600;
+  margin-right: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--blanc);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 12px;
+  color: var(--gris);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+}
+.chip:hover {
+  background: var(--bleu-clair);
+  border-color: var(--bleu-mid);
+  color: var(--bleu);
+}
+.chip.active {
+  background: var(--bleu);
+  border-color: var(--bleu);
+  color: white;
+}
+.toolbar-spacer { flex: 1; }
+.toolbar-search {
+  position: relative;
+  display: flex; align-items: center;
+}
+.toolbar-search svg {
+  position: absolute; left: 12px;
+  width: 14px; height: 14px;
+  stroke: var(--gris); fill: none; stroke-width: 2;
+}
+.toolbar-search input {
+  background: var(--gris-clair);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 16px 8px 36px;
+  color: var(--noir);
+  font-size: 12px;
+  font-family: inherit;
+  width: 220px;
+  outline: none;
+  transition: all 0.2s;
+}
+.toolbar-search input:focus {
+  border-color: var(--bleu-mid);
+  background: var(--blanc);
+}
+.toolbar-search input::placeholder { color: var(--gris); }
+
+/* MODULES */
+.modules {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 48px;
+}
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.module {
+  position: relative;
+  background: var(--blanc);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  overflow: hidden;
+  animation: fadeUp 0.5s ease-out both;
+  opacity: 0;
+  box-shadow: 0 1px 3px rgba(27,62,111,0.04);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.module::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--vert);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.module:hover {
+  transform: translateY(-3px);
+  border-color: var(--bleu-mid);
+  box-shadow: 0 16px 32px -12px rgba(27,62,111,0.18);
+}
+.module:hover::before { opacity: 1; }
+
+.module-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.module-icon {
+  width: 44px; height: 44px;
+  background: var(--bleu-clair);
+  border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--bleu);
+  transition: all 0.3s;
+}
+.module:hover .module-icon {
+  background: var(--bleu);
+  color: white;
+}
+.module-icon svg { width: 22px; height: 22px; }
+.module-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.module-code {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--gris);
+  letter-spacing: 1px;
+  font-family: 'DM Sans', monospace;
+}
+.module-segment {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.seg-particulier {
+  background: var(--vert-clair);
+  color: var(--vert);
+  border: 1px solid var(--vert-mid);
+}
+.seg-pro {
+  background: var(--bleu-clair);
+  color: var(--bleu);
+  border: 1px solid var(--gris-mid);
+}
+.seg-tous {
+  background: var(--gris-clair);
+  color: var(--gris);
+  border: 1px solid var(--border);
+}
+
+.module-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+  line-height: 1.2;
+  color: var(--bleu);
+}
+.module-sub {
+  font-size: 13px;
+  color: var(--gris);
+  line-height: 1.5;
+  margin-bottom: 22px;
+}
+.module-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.module-status {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px;
+  color: var(--gris);
+  font-weight: 500;
+}
+.module-status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--vert);
+  box-shadow: 0 0 4px rgba(61,174,43,0.4);
+}
+.module-action {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vert);
+  letter-spacing: 0.3px;
+  transition: transform 0.3s;
+}
+.module:hover .module-action { transform: translateX(3px); }
+
+/* PAGE NAV */
+.page-nav {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 48px 64px;
+}
+.page-nav-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+}
+.page-nav a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  padding: 22px 26px;
+  background: var(--blanc);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: all 0.3s;
+  box-shadow: 0 1px 3px rgba(27,62,111,0.04);
+}
+.page-nav a:hover {
+  border-color: var(--bleu-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(27,62,111,0.1);
+}
+.page-nav-prev { text-align: left; }
+.page-nav-next { text-align: right; }
+.page-nav-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--vert);
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.page-nav-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--bleu);
+}
+.page-nav-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: var(--bleu);
+  border: 1px solid var(--bleu);
+  border-radius: 12px;
+  color: white;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+  box-shadow: 0 8px 20px rgba(27,62,111,0.2);
+}
+.page-nav-home:hover {
+  background: var(--bleu-mid);
+  transform: translateY(-2px);
+}
+.page-nav-home svg {
+  width: 16px; height: 16px;
+  margin-right: 8px;
+}
+
+/* FOOTER */
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--blanc);
+  padding: 32px 48px;
+}
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--gris);
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-signature b { color: var(--vert); font-weight: 600; }
+
+@media (max-width: 768px) {
+  .sub-header-inner { grid-template-columns: 1fr; }
+  .sub-header { padding: 40px 24px 32px; }
+  .toolbar { padding: 0 24px; }
+  .toolbar-search input { width: 100%; }
+  .toolbar-search { width: 100%; }
+  .modules { padding: 32px 24px; }
+  .modules-grid { grid-template-columns: 1fr; }
+  .page-nav { padding: 16px 24px 48px; }
+  .page-nav-inner { grid-template-columns: 1fr; }
+  .topbar-breadcrumb { display: none; }
+}
+
+/* CURSEUR BOUCLIER ASSURANCE */
+* {
+  cursor: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDI4IDMyIj4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTQwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxIiBzdGREZXZpYXRpb249IjEiIGZsb29kLW9wYWNpdHk9IjAuNCIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik0xNCAyIEw0IDUgTDQgMTQgQzQgMjEgMTQgMjggMTQgMjggQzE0IDI4IDI0IDIxIDI0IDE0IEwyNCA1IFoiIAogICAgICAgIGZpbGw9IiMzZGFlMmIiIHN0cm9rZT0iIzFiM2U2ZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+CiAgPHBhdGggZD0iTTkgMTQgTDEzIDE4IEwxOSAxMSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiIAogICAgICAgIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4=') 14 16, auto;
+}
+a, button, .tile, .module, .chip, [role="button"], [onclick], input[type="submit"] {
+  cursor: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOCIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDI4IDMyIj4KICA8ZGVmcz4KICAgIDxmaWx0ZXIgaWQ9InNoYWRvdzIiIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE0MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMSIgc3RkRGV2aWF0aW9uPSIxIiBmbG9vZC1vcGFjaXR5PSIwLjUiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMTQgMiBMNCA1IEw0IDE0IEM0IDIxIDE0IDI4IDE0IDI4IEMxNCAyOCAyNCAyMSAyNCAxNCBMMjQgNSBaIiAKICAgICAgICBmaWxsPSIjMWIzZTZmIiBzdHJva2U9IiMzZGFlMmIiIHN0cm9rZS13aWR0aD0iMiIgZmlsdGVyPSJ1cmwoI3NoYWRvdzIpIi8+CiAgPHBhdGggZD0iTTkgMTQgTDEzIDE4IEwxOSAxMSIgc3Ryb2tlPSIjM2RhZTJiIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIAogICAgICAgIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4=') 14 16, pointer !important;
+}
+input[type="text"], input[type="email"], input[type="password"], textarea {
+  cursor: text !important;
+}
+
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-logo">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NSIgaGVpZ2h0PSI5NSIgdmlld0JveD0iMCAwIDk1IDk1Ij4KICA8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iOTEiIGhlaWdodD0iOTEiIHJ4PSIxMCIgZmlsbD0iIzJiM2E0ZiIvPgogIDxyZWN0IHg9IjEwIiB5PSIxMCIgd2lkdGg9Ijc1IiBoZWlnaHQ9Ijc1IiByeD0iNSIgZmlsbD0iI2ZmZiIvPgogIDx0ZXh0IHg9IjQ3LjUiIHk9IjQ4IiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzJiM2E0ZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+QTwvdGV4dD4KICA8dGV4dCB4PSI0Ny41IiB5PSI3MiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjkiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNiODk0NWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIxIj5JQVJEPC90ZXh0Pgo8L3N2Zz4=" alt="Logo agence">
+    </div>
+    <div class="topbar-title">Cockpit Agent Général <span>· IARD</span></div>
+    <div class="topbar-divider"></div>
+    <div class="topbar-breadcrumb">
+      <a href="index.html">Tableau de bord</a>
+      <span style="opacity:0.4;">/</span>
+      <b>Sinistre</b>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-status">
+      <span class="dot"></span>
+      Système opérationnel
+    </div>
+    <div class="topbar-user">
+      <div class="topbar-user-avatar"></div>
+      <span>[Nom de l'agent]</span>
+    </div>
+  </div>
+</header>
+
+<!-- BANDEAU CO-CONSTRUCTION -->
+<div class="banner-coconstruction">
+  <div class="banner-coconstruction-inner">
+    <span class="banner-coconstruction-icon">
+      <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+    </span>
+    <span class="banner-coconstruction-text">
+      <b>Co-construction</b> · chaque module est validé avant déploiement
+    </span>
+  </div>
+</div>
+
+<main class="with-banner">
+
+  <!-- SUB-HEADER -->
+  <section class="sub-header">
+    <div class="sub-header-inner">
+      <div class="sub-header-left">
+        <div class="sub-header-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="eyebrow">Espace 02</div>
+        <h1 class="sub-title">Sinistre.</h1>
+        <div class="sub-tagline">La gestion de bout en bout</div>
+        <p class="sub-desc">Déclaration, conventions IRSI, recours en droit commun, expertises, indemnisation. Chaque sinistre suit un processus clair, traçable, conforme — pour le client comme pour la compagnie.</p>
+      </div>
+      <div class="sub-header-right">
+        <div class="stat-card">
+          <div class="stat-card-value">11</div>
+          <div class="stat-card-label">Modules<br>actifs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value">100%</div>
+          <div class="stat-card-label">Sous votre<br>nom</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-value">RGPD</div>
+          <div class="stat-card-label">Conformité<br>totale</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <span class="toolbar-label">Filtrer</span>
+      <button class="chip active" data-filter="all">Tous</button>
+      <button class="chip" data-filter="particulier">Particulier</button>
+      <button class="chip" data-filter="pro">Pro</button>
+      <button class="chip" data-filter="tous">Communs</button>
+      <div class="toolbar-spacer"></div>
+      <div class="toolbar-search">
+        <svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Rechercher un module…" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULES -->
+  <section class="modules">
+    <div class="modules-grid">
+
+    <article class="module" style="animation-delay: 0.00s">
+      <div class="module-head">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="module-meta">
+          <span class="module-code">SIN-01</span>
+          <span class="module-segment seg-particulier">Particulier</span>
+        </div>
+      </div>
+      <h3 class="module-name">Déclaration Particulier</h3>
+      <p class="module-sub">Tous périls · multi-canaux</p>
+      <div class="module-footer">
+        <span class="module-status">
+          <span class="module-status-dot"></span>
+          Module prêt
+        </span>
+        <span class="module-action">Ouvrir →</span>
+      </div>
+    </article>
+
+    <article class="module" style="animation-delay: 0.05s">
+      <div class="module-head">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
+        </div>
+        <div class="module-meta">
+          <span class="module-code">SIN-02</span>
+          <span class="module-segment seg-particulier">Particulier</span>
+        </div>
+      </div>
+      <h3 class="module-name">Convention IRSI</h3>
+      <p class="module-sub">Dégât des eaux</p>
+      <div class="module-footer">
+        <span class="module-status">
+          <span class="module-status-dot"></span>
+          Module prêt
+        </span>
+        <span class="module-action">Ouvrir →</span>
+      </div>
+    </article>
+
+    <article class="module" style="animation-delay: 0.10s">
+      <div class="module-head">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14l5 5M9 9l5 5M3 21l3-3M11 7l5-5M14 4l5 5"/></svg>
+        </div>
+        <div class="module-meta">
+          <span class="module-code">SIN-03</span>
+          <span class="module-segment seg-particulier">Particulier</span>
+        </div>
+      </div>
+      <h3 class="module-name">Recours droit commun</h3>
+      <p class="module-sub">Hors convention</p>
+      <div class="module-footer">
+        <span class="module-status">
+          <span class="module-status-dot"></span>
+          Module prêt
+        </span>
+        <span class="module-action">Ouvrir →</span>
+      </div>
+    </article>
+
+    <article class="module" style="animation-delay: 0.15s">
+      <div class="module-head">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+        </div>
+        <div class="module-meta">
+          <span class="module-code">SIN-04</span>
+          <span class="module-segment seg-particulier">Particulier</span>
+        </div>
+      </div>
+      <h3 class="module-name">Mandat expertise</h3>
+      <p class="module-sub">Désignation & suivi expert</p>
+      <div class="module-footer">
+        <span class="module-status">
+          <span class="module-status-dot"></span>
+          Module prêt
+        </span>
+        <span class="module-action">Ouvrir →</span>
+      </div>
+    </article>
+
+    <article class="module" style="animation-delay: 0.20s">
+      <div class="module-head">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M4 14h9M19 6.41A7.5 7.5 0 0014 4a8 8 0 100 16 7.5 7.5 0 005-2.41"/></svg>
+        </div>
+        <div class="module-meta">
+          <span class="module-code">SIN-05</span>
+          <span class="module-segment seg-particulier">Particulier</span>
+        </div>
+      </div>
+      <h3 class="module-name">Indemnisation Part.</h3>
+      <p class="module-sub">Calcul · proposition · accord</p>
+      <div class="module-footer">
+        <span class="module-status">
+          <span class="module-status-dot"></span>
+          Module prêt
+        </span>
+        <span class="module-action">Ouvrir →</span>
+      </div>
+    </article>
+
+    <article class="module" style="animation-delay: 0.25s">
+      <div class="module-head">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div class="module-meta">
+          <span class="module-code">SIN-06</span>
+          <span class="module-segment seg-particulier">Particulier</span>
+        </div>
+      </div>
+      <h3 class="module-name">Clôture sinistre</h3>
+      <p class="module-sub">Lettre de quittance</p>
+      <div class="module-footer">
+        <span class="module-status">
+          <span class="module-status-dot"></span>
+          Module prêt
+        </span>
+        <span class="module-action">Ouvrir →</span>
+      </div>
+    </article>
+
+    <article class="module" style="animation-delay: 0.30s">
+      <div class="module-head">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="module-meta">
+          <span class="module-code">SIN-07</span>
+          <span class="module-segment seg-pro">Pro</span>
+        </div>
+      </div>
+      <h3 class="module-name">Déclaration Pro</h3>
+      <p class="module-sub">RC Pro · DO · TRC</p>
+      <div class="module-footer">
+        <span class="module-status">
+          <span class="module-status-dot"></span>
+          Module prêt
+        </span>
+        <span class="module-action">Ouvrir →</span>
+      </div>
+    </article>
+
+    <article class="module" style="animation-delay: 0.35s">
+      <div class="module-head">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12l-8.5 8.5a2.12 2.12 0 11-3-3L11 9M17.64 15L22 10.64M20.91 11.7L20 11l-2.5 2.5L18 14M19 9l-3-3M16 3l3 3"/></svg>
+        </div>
+        <div class="module-meta">
+          <span class="module-code">SIN-08</span>
+          <span class="module-segment seg-pro">Pro</span>
+        </div>
+      </div>
+      <h3 class="module-name">Sinistre BTP</h3>
+      <p class="module-sub">Garantie décennale</p>
+      <div class="module-footer">
+        <span class="module-status">
+          <span class="module-status-dot"></span>
+          Module prêt
+        </span>
+        <span class="module-action">Ouvrir →</span>
+      </div>
+    </article>
+
+    <article class="module" style="animation-delay: 0.40s">
+      <div class="module-head">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1zM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+        </div>
+        <div class="module-meta">
+          <span class="module-code">SIN-09</span>
+          <span class="module-segment seg-pro">Pro</span>
+        </div>
+      </div>
+      <h3 class="module-name">Recours subrogatoire</h3>
+      <p class="module-sub">Action en justice</p>
+      <div class="module-footer">
+        <span class="module-status">
+          <span class="module-status-dot"></span>
+          Module prêt
+        </span>
+        <span class="module-action">Ouvrir →</span>
+      </div>
+    </article>
+
+    <article class="module" style="animation-delay: 0.45s">
+      <div class="module-head">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="14" width="6" height="6" rx="1"/><rect x="16" y="14" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 14V11a2 2 0 012-2h10a2 2 0 012 2v3M12 8v1"/></svg>
+        </div>
+        <div class="module-meta">
+          <span class="module-code">SIN-10</span>
+          <span class="module-segment seg-pro">Pro</span>
+        </div>
+      </div>
+      <h3 class="module-name">Suivi expert Pro</h3>
+      <p class="module-sub">Coordination multi-acteurs</p>
+      <div class="module-footer">
+        <span class="module-status">
+          <span class="module-status-dot"></span>
+          Module prêt
+        </span>
+        <span class="module-action">Ouvrir →</span>
+      </div>
+    </article>
+
+    <article class="module" style="animation-delay: 0.50s">
+      <div class="module-head">
+        <div class="module-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <div class="module-meta">
+          <span class="module-code">SIN-11</span>
+          <span class="module-segment seg-pro">Pro</span>
+        </div>
+      </div>
+      <h3 class="module-name">Procès-verbal</h3>
+      <p class="module-sub">État des lieux contradictoire</p>
+      <div class="module-footer">
+        <span class="module-status">
+          <span class="module-status-dot"></span>
+          Module prêt
+        </span>
+        <span class="module-action">Ouvrir →</span>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <!-- PAGE NAV -->
+  <nav class="page-nav">
+    <div class="page-nav-inner">
+      <a href="production.html" class="page-nav-prev">
+        <div class="page-nav-label">← Espace précédent</div>
+        <div class="page-nav-name">Production</div>
+      </a>
+      <a href="index.html" class="page-nav-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Accueil
+      </a>
+      <a href="onboarding.html" class="page-nav-next">
+        <div class="page-nav-label">Espace suivant →</div>
+        <div class="page-nav-name">Onboarding</div>
+      </a>
+    </div>
+  </nav>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>© 2026 — [Nom de l'agent] · Votre Agence</div>
+      <div class="footer-signature">Conçu par <b>L'Rénov IA Studio</b></div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+const chips = document.querySelectorAll('.chip');
+const modules = document.querySelectorAll('.module');
+chips.forEach(c => {
+  c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    const f = c.dataset.filter;
+    modules.forEach(m => {
+      const seg = m.querySelector('.module-segment').textContent.trim().toLowerCase();
+      const show = f === 'all' || seg === f;
+      m.style.display = show ? '' : 'none';
+    });
+  });
+});
+const input = document.querySelector('.toolbar-search input');
+input.addEventListener('input', () => {
+  const q = input.value.toLowerCase().trim();
+  modules.forEach(m => {
+    const t = m.textContent.toLowerCase();
+    m.style.display = (q === '' || t.includes(q)) ? '' : 'none';
+  });
+});
+</script>
+
+</body>
+</html>
